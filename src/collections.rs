@@ -604,7 +604,7 @@ pub mod hebrew_presentation_forms {
     /// # Example
     ///
     /// ```
-    /// use hebrew_unicode_script::is_hpf_consonant_alternatives;
+    /// use hebrew_unicode_script::is_hpf_consonant_alternative;
     ///
     /// let afp_alternative = 'ﬠ';
     /// assert!(is_hpf_consonant_alternatives(afp_alternative));

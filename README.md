@@ -10,23 +10,22 @@
 **Table of contents**<a name="toc"></a>
 <!-- toc -->
 - [Project Status](#project-status)
-- [Description ](#description-)
+- [Description](#description-)
 - [Examples ](#examples-)
   - [Using the function API](#using-the-function-api)
   - [Using the trait API](#using-the-trait-api)
 - [Characteristics](#characteristics)
-- [Install ](#install-)
-- [Safety ](#safety-)
-- [Panics ](#panics-)
+- [Install](#install-)
+- [Safety](#safety-)
+- [Panics](#panics-)
 - [Errors](#errors)
-- [Code Coverage](#code-coverage)
 - [Notes](#notes)
   - [Points](#points)
   - [Letters](#letters)
 - [References](#references)
   - [Unicode Script 'Hebrew'](#unicode-script-hebrew)
-  - [Unicode Block 'Hebrew'](#unicode-block-hebrew)
-  - [Unicode Block 'Alphabetic Presentation Forms' (APF)](#unicode-block-alphabetic-presentation-forms-apf)
+  - [Unicode Block 'Hebrew'(HBR)](#unicode-block-hebrew-(HBR))
+  - [Hebrew Presentation Forms (HPF)](#unicode-block-alphabetic-presentation-forms-apf)
   - [Unicode problems for Hebrew](#unicode-problems-for-hebrew)
 - [License](#license)
   - [Contribution](#contribution)
@@ -38,7 +37,7 @@
 
 **This project is currently in maintenance mode.**
 
-`Current Version:` The latest stable release is version 2.0.0. This version includes all core functionalities for identifying and validating Unicode characters associated with the Hebrew script and its relevant Unicode code blocks.
+`Current Version:` The latest stable release is version 3.0.0. This version includes all core functionalities for identifying and validating Unicode characters associated with the Hebrew script and its relevant Unicode code blocks.
 
 `Stability:` The crate has been thoroughly tested and is considered stable for production use. Users can rely on its existing features without concern for significant changes or new functionalities being introduced.
 
@@ -46,7 +45,7 @@
 
 ## Description <a name="description"></a>
 
-This crate (`hebrew_unicode_script`) is a low-level library written in Rust and designed to facilitate the identification and validation of Unicode characters (Unicode code points) related to the **Hebrew** script and associated Unicode code blocks.
+This crate (`hebrew_unicode_script`) is a low-level library written in Rust and designed to facilitate the identification and validation of Unicode characters (Unicode code points) related to the **Hebrew** script (unicode block Hebrew and a subset of the unicode block APF).
 
 Both a check on individual characters and membership of collections are possible. Examples of collections are vowels, Yiddish characters, punctations etc.. 
 
@@ -109,18 +108,26 @@ for c in test_str.chars() {
 ```
 
 A more complex example:
+
 ```rust
-use hebrew_unicode_script::{is_hbr_accent,is_hbr_mark, is_hbr_point, is_hbr_punctuation};
-use hebrew_unicode_script::{is_hbr_consonant_final,is_hbr_yod_triangle,is_hbr_ligature_yiddish};
+use hebrew_unicode_script::{
+    is_hbr_accent, is_hbr_consonant_final, is_hbr_consonant_normal, is_hbr_ligature_yiddish,
+    is_hbr_mark, is_hbr_point, is_hbr_punctuation, is_hbr_yod_triangle,
+};
 
 fn main() {
-   // define a strings of characters
-   let string_of_chars = "יָ֭דַעְתָּ שִׁבְתִּ֣י abcdefg וְקוּמִ֑י";
-   // get a structures that indicates if a type is present or not (bool)
-   let chartypes = get_character_types(string_of_chars);
-   // print the results
-   println!("The following letter types are found in: {}", string_of_chars);
-   println!("{:?}",chartypes);
+    // a string mixing Hebrew text with accents, points, spaces and plain ASCII
+    let string_of_chars = "יָ֭דַעְתָּ שִׁבְתִּ֣י abcdefg וְקוּמִ֑י";
+    // a struct whose bool fields say which character types occur
+    let chartypes = get_character_types(string_of_chars);
+    println!("The following character types were found:");
+    println!("{:?}", chartypes);
+        
+    assert!(chartypes.letter_normal);
+    assert!(chartypes.accent);
+    assert!(chartypes.point);
+    assert!(!chartypes.letter_final);
+    assert!(chartypes.non_hebrew);
 }
 
 #[derive(Debug, Default)]
@@ -140,34 +147,52 @@ pub struct HebrewCharacterTypes {
 
 impl HebrewCharacterTypes {
     fn new() -> Self {
-        Default::default()
+        Self::default()
     }
 }
 
 pub fn get_character_types(s: &str) -> HebrewCharacterTypes {
-    let mut found_character_types = HebrewCharacterTypes::new();
+    let mut found = HebrewCharacterTypes::new();
     for c in s.chars() {
         match c {
-            c if is_hbr_accent(c) => found_character_types.accent = true,
-            c if is_hbr_mark(c) => found_character_types.mark = true,
-            c if is_hbr_point(c) => found_character_types.point = true,
-            c if is_hbr_punctuation(c) => found_character_types.punctuation = true,
-            c if is_hbr_consonant_final(c) => found_character_types.letter_final = true,
-            c if is_hbr_yod_triangle(c) => found_character_types.yod_triangle = true,
-            c if is_hbr_ligature_yiddish(c) => found_character_types.ligature_yiddish = true,
-            c if c.is_whitespace() => found_character_types.whitespace = true,
-            _ => found_character_types.non_hebrew = true,
+            c if is_hbr_accent(c) => found.accent = true,
+            c if is_hbr_mark(c) => found.mark = true,
+            c if is_hbr_point(c) => found.point = true,
+            c if is_hbr_punctuation(c) => found.punctuation = true,
+            c if is_hbr_consonant_normal(c) => found.letter_normal = true,
+            c if is_hbr_consonant_final(c) => found.letter_final = true,
+            c if is_hbr_yod_triangle(c) => found.yod_triangle = true,
+            c if is_hbr_ligature_yiddish(c) => found.ligature_yiddish = true,
+            c if c.is_whitespace() => found.whitespace = true,
+            _ => found.non_hebrew = true,
         }
     }
-    found_character_types.letter =
-        found_character_types.letter_normal | found_character_types.letter_final;
-    found_character_types
+    found.letter = found.letter_normal | found.letter_final;
+    found
 }
 ```
 
 *Output result:*
+
+```txt
+The following character types were found:
+HebrewCharacterTypes {
+    accent: true,
+    mark: false,
+    point: true,
+    punctuation: false,
+    letter: true,
+    letter_normal: true,
+    letter_final: false,
+    yod_triangle: false,
+    ligature_yiddish: false,
+    whitespace: true,
+    non_hebrew: true,
+}
+```
+*Output result:*
    
-``` txt
+```txt
 The following character types were found:
 HebrewCharacterTypes {
     accent: true,
@@ -186,7 +211,7 @@ HebrewCharacterTypes {
 
 ### Using the trait API
 
-```
+```rust
 use hebrew_unicode_script::HebrewUnicodeScript;
 
 assert!( 'מ'.is_script_hbr() );
@@ -200,9 +225,11 @@ See the crate modules for more examples.
 
 ## Characteristics
 
-This crate (`hebrew_unicode_script`) uses the `#![no_std]` attribute.
+This crate (`hebrew_unicode_script`) uses the `#![cfg_attr(not(test), no_std)]` attribute.
 
-It does not depend on any standard library, nor a system allocator.
+It does not depend on any standard library, nor a system allocators.
+
+Note: some tests however use `std`.
 
 
 ## Install <a name="install"></a>
@@ -221,14 +248,6 @@ Not that I am aware of.
 ## Errors<a name="errors"></a>
 
 All (trait)functions return either true *or* false.
-
-## Code Coverage<a name="codecoverage"></a>
-
-Current code coverage is *100%*
-
-![Code Coverage](doc/images/Code_Coverage_20241022_123030.png)
-
-To generate the code coverage, I used grconv ([see here how to use it](https://github.com/mozilla/grcov?tab=readme-ov-file#usage)).
 
 ## Notes
 
@@ -252,20 +271,17 @@ To generate the code coverage, I used grconv ([see here how to use it](https://g
 ### Unicode Script 'Hebrew'
 
 - [Unicode script for the Hebrew language](https://www.charactercodes.net/script/hebr)
-- [Unicode15.0.0/chapter 9.1](https://www.unicode.org/versions/Unicode15.0.0/ch09.pdf) 
 
-### Unicode Block 'Hebrew'
+### Unicode Block 'Hebrew' (HBR)
 
-- See <https://www.unicode.org/charts/PDF/U0590.pdf>
-  - **Note:** only the following code-point range is applicable:
-    *U+0590 .. U+05FF*
-  
-- See also: <https://graphemica.com/blocks/hebrew/> 
+- See [Unicode Hebrew block](<https://www.unicode.org/Public/18.0.0/charts/PDF/U0590.pdf>)
 
-### Unicode Block 'Alphabetic Presentation Forms' (APF)
- - See <https://www.unicode.org/charts/PDF/UFB00.pdf> 
-   - **Note:** only the following code-point range is applicable: *U+FB1D .. U+FB4F*
-- See also: <https://graphemica.com/blocks/alphabetic-presentation-forms>  
+### Hebrew Presentation Forms (HPF)
+
+ - See [Alphabetic Presentation Forms](<https://www.unicode.org/Public/18.0.0/charts/PDF/UFB00.pdf>)
+ 
+   **Note:** only the **subset** `Hebrew Presentation Forms` of the APF is used. (code-point range: *U+FB1D .. U+FB4F*)
+ 
 
 ### Unicode problems for Hebrew
 
@@ -289,6 +305,15 @@ The `hebrew_unicode_script` library is distributed under either of
    <http://opensource.org/licenses/MIT>)
 
 at your option.
+
+The character data that code encodes — codepoint ranges, block boundaries,
+character names and category assignments — is derived from the Unicode
+Character Database and is licensed under the Unicode License v3
+(SPDX: `Unicode-3.0`), © 1991-2026 Unicode, Inc. The full copyright and
+permission notice is in [LICENSE-UNICODE](LICENSE-UNICODE).
+
+The Unicode terms are permissive: they add an attribution requirement and
+the standard no-endorsement clause, nothing more.
 
 ### Contribution<a name="contribution"></a>
 
