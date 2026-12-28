@@ -21,7 +21,7 @@ The layout of the crate is as follows:
   
   > Contains all functions for testing individual characters (that are applicable) within the unicode code page: *Hebrew*.
 
-- [unicode_block_apf.rs](src/unicode_block_apf.rs)
+- [hebrew_presentation_forms.rs](src/hebrew_presentation_forms.rs)
   
   > Contains all functions for testing individual characters (that are applicable) within the unicode code page: *Alphabetic Presentation Form*.
 
@@ -46,7 +46,7 @@ The layout of the crate is as follows:
   - is_script_hbr(c: char) -> bool
   - is_script_hbr_consonant(c: char) -> bool
   - is_script_hbr_point(c: char) -> bool
-  - is_script_hbr_ligature_yiddisch(c: char) -> bool
+  - is_script_hbr_ligature_yiddish(c: char) -> bool
 ```
 
 ### Unicode block: 'Hebrew' 
@@ -79,33 +79,33 @@ The layout of the crate is as follows:
      - is_hbr_accent_revia(c: char) -> bool
      - is_hbr_mark_masora_circle(c: char) -> bool
      - is_hbr_punctuation_sof_pasuq(c: char) -> bool
-     - is_hbr_ligature_yiddisch_vav_yod(c: char) -> bool
+     - is_hbr_ligature_yiddish_vav_yod(c: char) -> bool
 ```
-### Unicode block: 'Alphabetic Presentation Forms'
+### Hebrew Presentation Forms (subset of Alphabetic Presentation Forms)
 
 2nd level:  (a collection of unicode code-points)
 ``` sh
-  - is_apf_consonant(c: char) -> bool
-  - is_apf_block(c: char) -> bool
-  - is_apf_point_reading_sign(c: char) -> bool
-  - is_apf_ligature_yiddisch(c: char) -> bool
-  - is_apf_ligature(c: char) -> bool
+  - is_hpf_consonant(c: char) -> bool
+  - is_hebrew_presentation_form(c: char) -> bool
+  - is_hpf_point_reading_sign(c: char) -> bool
+  - is_hpf_ligature_yiddish(c: char) -> bool
+  - is_hpf_ligature(c: char) -> bool
 ```
 
 3rd level: (a collection of unicode code-points)
 ``` sh
-    - is_apf_consonant_alternative(c: char) -> bool
-    - is_apf_consonant_wide(c: char) -> bool
-    - is_apf_consonant_with_vowel(c: char) -> bool
+    - is_hpf_consonant_alternatives(c: char) -> bool
+    - is_hpf_consonant_wide(c: char) -> bool
+    - is_hpf_consonant_with_vowel(c: char) -> bool
 ```
 
 4th level: (unicode code-points)
 ``` sh
-      - is_apf_consonant_wide_kaf(c) -> bool
-      - is_apf_consonant_vowel_he_mapiq(c) -> bool
-      - is_apf_consonant_alternative_ayin(c) -> bool
-      - is_apf_ligature_alef_lamed(c: char) -> bool
-      - is_apf_point_judeo_spanish_varika(c: char) -> bool
+      - is_hpf_consonant_wide_kaf(c) -> bool
+      - is_hpf_consonant_vowel_he_mapiq(c) -> bool
+      - is_hpf_consonant_alternative_ayin(c) -> bool
+      - is_hpf_ligature_alef_lamed(c: char) -> bool
+      - is_hpf_point_judeo_spanish_varika(c: char) -> bool
 ```
 # Examples
 
@@ -113,14 +113,14 @@ The layout of the crate is as follows:
 | ------------------------------ | - | ------------------------- | - | -----------------| - | -------------------- |
 | hbr_consonant_alef             | ⊂ | hbr_consonant_normal      | ⊂ | hbr_consonant    | ⊂ | script_hbr_consonant |
 | hbr_consonant_final_mem        | ⊂ | hbr_consonant_final       | ⊂ | hbr_consonant    | ⊂ | script_hbr_consonant |
-| apf_consonant_wide_alef        | ⊂ | apf_consonant_wide        | ⊂ | apf_consonant    | ⊂ | script_hbr_consonant |
+| hpf_consonant_wide_alef        | ⊂ | hpf_consonant_wide        | ⊂ | hpf_consonant    | ⊂ | script_hbr_consonant |
 | hbr_point_qubuts               | ⊂ | hbr_point_vowel           | ⊂ | hbr_point        | ⊂ | script_hbr_point     |
 | hbr_point_sheva                | ⊂ | hbr_point_semi_vowel      | ⊂ | hbr_point        | ⊂ | script_hbr_point     |
 | hbr_point_meteg                | ⊂ | hbr_point_reading_sign    | ⊂ | hbr_point        | ⊂ | script_hbr_point     |
-| apf_point_judeo_spanish_varika | ⊂ | afp_point_reading_sign    |   |                  | ⊂ | script_hbr_point     |
+| hpf_point_judeo_spanish_varika | ⊂ | afp_point_reading_sign    |   |                  | ⊂ | script_hbr_point     |
 | hbr_point_meteg                | ⊂ | hbr_point_reading_sign    |   |                  | ⊂ | script_hbr_point_reading_sign |
-| apf_point_judeo_spanish_varika | ⊂ | afp_point_reading_sign    |   |                  | ⊂ | script_hbr_point_reading_sign |
-| hbr_ligature_yiddisch_vav_yod  | ⊂ | is_hbr_ligature_yiddish   |   |                  | ⊂ | script_hbr_ligature |
-| apf_ligature_alef_lamed        | ⊂ | is_apf_ligature           |   |                  | ⊂ | script_hbr_ligature |
-| hbr_ligature_yiddisch_vav_yod  | ⊂ | is_hbr_ligature_yiddish   |   |                  | ⊂ | script_hbr_ligature_yiddisch |
-| apf_ligature_yiddisch_yod_yod_patah |   |                      |   |                  | ⊂ | script_hbr_ligature_yiddisch |
+| hpf_point_judeo_spanish_varika | ⊂ | afp_point_reading_sign    |   |                  | ⊂ | script_hbr_point_reading_sign |
+| hbr_ligature_yiddish_vav_yod  | ⊂ | is_hbr_ligature_yiddish   |   |                  | ⊂ | script_hbr_ligature |
+| hpf_ligature_alef_lamed        | ⊂ | is_hpf_ligature           |   |                  | ⊂ | script_hbr_ligature |
+| hbr_ligature_yiddish_vav_yod  | ⊂ | is_hbr_ligature_yiddish   |   |                  | ⊂ | script_hbr_ligature_yiddish |
+| hpf_ligature_yiddish_yod_yod_patah |   |                      |   |                  | ⊂ | script_hbr_ligature_yiddish |

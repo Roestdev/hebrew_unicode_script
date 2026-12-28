@@ -191,7 +191,7 @@ use hebrew_unicode_script::HebrewUnicodeScript;
 
 assert!( 'מ'.is_script_hbr() );
 assert!( !'מ'.is_script_hbr_point() );
-assert!( 'ױ'.is_script_hbr_ligature_yiddisch() );
+assert!( 'ױ'.is_script_hbr_ligature_yiddish() );
 assert!( 'מ'.is_hbr_block() );
 assert!( !'מ'.is_hbr_point() );
 ```

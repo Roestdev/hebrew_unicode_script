@@ -1,3 +1,31 @@
+//! Composition layer: script-wide and block-level classification helpers.
+//!
+//! Three views of Hebrew are combined here, each delegating to the
+//! single-codepoint predicates in `unicode_block_hbr.rs` and
+//! `hebrew_presentation_forms.rs`:
+//!
+//! - [`unicode_script_hebrew`] — the Unicode *script* `Hebrew`, which is the
+//!   union of the Hebrew block and the Hebrew presentation forms.
+//! - [`unicode_block_hebrew`] — the Hebrew block U+0590–U+05FF only.
+//! - [`hebrew_presentation_forms`] — the Hebrew subset (U+FB1D–U+FB4F) of the
+//!   Alphabetic Presentation Forms block.
+//!
+//! Because the script spans two disjoint ranges, every `is_script_hbr*`
+//! predicate is an OR of a block predicate and a presentation-form
+//! predicate — e.g. `is_script_hbr` is `is_hbr_block || is_hebrew_presentation_form`,
+//! so U+FB2A SHIN WITH SHIN DOT counts as Hebrew script even though it lies
+//! outside the Hebrew block.
+//!
+//! `is_hbr_block` itself is a union over the block's role submodules
+//! (accents, marks, points, punctuation, consonants, Yiddish ligatures) plus
+//! the yod triangle U+05EF. All predicates are total and pure: the current
+//! `matches!`-based bodies cost a handful of comparisons and allocate nothing,
+//! which keeps the crate `no-std`.
+//!
+//! The `#[cfg(test)]` module at the bottom of this file interleaves letters
+//! and marks in a string and asserts that even positions are consonants and
+//! odd positions are the class under test.
+
 pub mod unicode_script_hebrew {
     use crate::*;
     /// Checks if the given character belongs to the unicode script 'Hebrew'.
@@ -13,7 +41,7 @@ pub mod unicode_script_hebrew {
     /// assert!(!is_script_hbr(non_hbr_ch));
     /// ```
     pub fn is_script_hbr(c: char) -> bool {
-        is_hbr_block(c) || is_apf_block(c)
+        is_hbr_block(c) || is_hebrew_presentation_form(c)
     }
     /// Checks if the given character is a 'consonant' type within the unicode script 'Hebrew'.
     ///
@@ -31,7 +59,7 @@ pub mod unicode_script_hebrew {
     ///
     /// ```
     pub fn is_script_hbr_consonant(c: char) -> bool {
-        is_hbr_consonant(c) || is_apf_consonant(c)
+        is_hbr_consonant(c) || is_hpf_consonant(c)
     }
     /// Checks if the given character is a 'point' type within the unicode script 'Hebrew'.
     ///
@@ -54,7 +82,7 @@ pub mod unicode_script_hebrew {
     /// assert!(is_script_hbr_point(reading_sign));
     /// ```
     pub fn is_script_hbr_point(c: char) -> bool {
-        is_hbr_point(c) || is_apf_point_reading_sign(c)
+        is_hbr_point(c) || is_hpf_point_reading_sign(c)
     }
     /// Checks if the given character is a 'point' type within the unicode script 'Hebrew'.
     ///
@@ -77,7 +105,7 @@ pub mod unicode_script_hebrew {
     /// assert!(is_script_hbr_point_reading_sign(reading_sign));
     /// ```
     pub fn is_script_hbr_point_reading_sign(c: char) -> bool {
-        is_hbr_point_reading_sign(c) || is_apf_point_reading_sign(c)
+        is_hbr_point_reading_sign(c) || is_hpf_point_reading_sign(c)
     }
 
     /// Checks if the given character is a 'ligature' type within the unicode script 'Hebrew'.
@@ -95,25 +123,25 @@ pub mod unicode_script_hebrew {
     /// assert!(is_script_hbr_ligature(liga_yiddish));
     /// ```
     pub fn is_script_hbr_ligature(c: char) -> bool {
-        is_hbr_ligature_yiddish(c) || is_apf_ligature(c)
+        is_hbr_ligature_yiddish(c) || is_hpf_ligature(c)
     }
 
-    /// Checks if the given character is a 'ligature_yiddisch' type within the unicode script 'Hebrew'.
+    /// Checks if the given character is a 'ligature_yiddish' type within the unicode script 'Hebrew'.
     ///
     /// # Example
     ///
     /// ```
-    /// use hebrew_unicode_script::is_script_hbr_ligature_yiddisch;
+    /// use hebrew_unicode_script::is_script_hbr_ligature_yiddish;
     ///
     /// let test_str = "װױײ";
     /// for c in test_str.chars() {
-    ///   assert!(is_script_hbr_ligature_yiddisch(c));
+    ///   assert!(is_script_hbr_ligature_yiddish(c));
     /// }
     /// let liga_yiddish = '\u{FB1F}';
-    /// assert!(is_script_hbr_ligature_yiddisch(liga_yiddish));
+    /// assert!(is_script_hbr_ligature_yiddish(liga_yiddish));
     /// ```
-    pub fn is_script_hbr_ligature_yiddisch(c: char) -> bool {
-        is_hbr_ligature_yiddish(c) || is_apf_ligature_yiddisch_yod_yod_patah(c)
+    pub fn is_script_hbr_ligature_yiddish(c: char) -> bool {
+        is_hbr_ligature_yiddish(c) || is_hpf_ligature_yiddish_yod_yod_patah(c)
     }
 }
 
@@ -190,7 +218,6 @@ pub mod unicode_block_hebrew {
             || is_hbr_accent_dehi(c)
             || is_hbr_accent_zinor(c)
     }
-
 
     /// Checks if the given character is a HBR mark.
     ///
@@ -287,6 +314,7 @@ pub mod unicode_block_hebrew {
     pub fn is_hbr_point_semi_vowel(c: char) -> bool {
         // 05B0 .. 05B3
         is_hbr_point_sheva(c)
+            || is_hbr_point_sheva_na_mudgash(c)
             || is_hbr_point_hataf_segol(c)
             || is_hbr_point_hataf_patah(c)
             || is_hbr_point_hataf_qamats(c)
@@ -313,6 +341,7 @@ pub mod unicode_block_hebrew {
     pub fn is_hbr_point_reading_sign(c: char) -> bool {
         // 05BC .. 05BD + 05BF + 05C1 .. 05C2
         is_hbr_point_dagesh_or_mapiq(c)
+            || is_hbr_point_dagesh_hazaq_mudgash(c)
             || is_hbr_point_meteg(c)
             || is_hbr_point_rafe(c)
             || is_hbr_point_shin_dot(c)
@@ -443,49 +472,47 @@ pub mod unicode_block_hebrew {
     /// ```
     pub fn is_hbr_ligature_yiddish(c: char) -> bool {
         // 05F0 .. 05F2
-        is_hbr_ligature_yiddisch_double_vav(c)
-            || is_hbr_ligature_yiddisch_double_yod(c)
-            || is_hbr_ligature_yiddisch_vav_yod(c)
+        is_hbr_ligature_yiddish_double_vav(c)
+            || is_hbr_ligature_yiddish_double_yod(c)
+            || is_hbr_ligature_yiddish_vav_yod(c)
     }
 }
 
-pub mod unicode_block_alphabetic_presentation_forms {
+pub mod hebrew_presentation_forms {
     use crate::*;
-    /// Checks if the given character belongs to the unicode block 'Alphabetic Presentation Form'.
+    /// Checks if the given character belongs to the Hebrew subset of the unicode block 'Alphabetic Presentation Form'.
     ///
     /// # Example
     ///
     /// ```
-    /// use hebrew_unicode_script::is_apf_block;
+    /// use hebrew_unicode_script::is_hebrew_presentation_form;
     ///
-    /// let apf_ch = '\u{FB22}'; // HEBREW LETTER WIDE DALET
-    /// assert!(is_apf_block(apf_ch));
+    /// let hpf_ch = '\u{FB22}'; // HEBREW LETTER WIDE DALET
+    /// assert!(is_hebrew_presentation_form(hpf_ch));
     ///
-    /// let non_apf_ch = '\u{FB13}'; // ARMENIAN SMALL LIGATURE MEN NOW
-    /// assert!(!is_apf_block(non_apf_ch));
+    /// let non_hpf_ch = '\u{FB13}'; // ARMENIAN SMALL LIGATURE MEN NOW
+    /// assert!(!is_hebrew_presentation_form(non_hpf_ch));
     /// ```
-    pub fn is_apf_block(c: char) -> bool {
-        is_apf_consonant_with_vowel(c)
-            || is_apf_point_reading_sign(c)
-            || is_apf_ligature(c)
-            || is_apf_alternative(c)
-            || is_apf_consonant_wide(c)
+    pub fn is_hebrew_presentation_form(c: char) -> bool {
+        is_hpf_consonant(c) || is_hpf_point_reading_sign(c) || is_hpf_ligature(c)
     }
     /// Checks if the given character is an AFP consonant.
     ///
     /// # Example
     ///
     /// ```
-    /// use hebrew_unicode_script::is_apf_consonant;
+    /// use hebrew_unicode_script::is_hpf_consonant;
     ///
     /// let alternative = '\u{FB20}';
-    /// assert!(is_apf_consonant(alternative));
+    /// assert!(is_hpf_consonant(alternative));
     ///
     /// let non_alternative = 'p';
-    /// assert!(!is_apf_consonant(non_alternative));
+    /// assert!(!is_hpf_consonant(non_alternative));
     /// ```
-    pub fn is_apf_consonant(c: char) -> bool {
-        is_apf_consonant_wide(c) || is_apf_consonant_alternative_ayin(c)
+    pub fn is_hpf_consonant(c: char) -> bool {
+        is_hpf_consonant_with_vowel(c)
+            || is_hpf_consonant_wide(c)
+            || is_hpf_consonant_alternative(c)
     }
 
     /*
@@ -496,104 +523,49 @@ pub mod unicode_block_alphabetic_presentation_forms {
     /// # Example
     ///
     /// ```
-    /// use hebrew_unicode_script::is_apf_consonant_with_vowel;
+    /// use hebrew_unicode_script::is_hpf_consonant_with_vowel;
     ///
     /// let with_vowel = '\u{FB3E}';
-    /// assert!(is_apf_consonant_with_vowel(with_vowel));
+    /// assert!(is_hpf_consonant_with_vowel(with_vowel));
     ///
     /// let non_with_vowel = 'X';
-    /// assert!(!is_apf_consonant_with_vowel(non_with_vowel));
+    /// assert!(!is_hpf_consonant_with_vowel(non_with_vowel));
     /// ```
-    pub fn is_apf_consonant_with_vowel(c: char) -> bool {
+    pub fn is_hpf_consonant_with_vowel(c: char) -> bool {
         // U+FB1D + (U+FB2A .. U+FB36) + (U+FB38 .. U+FB3C) + U+FB3E + (U+FB40 .. U+FB41)
-        is_apf_consonant_vowel_yod_hiriq(c)
-            || is_apf_consonant_vowel_shin_shindot(c)
-            || is_apf_consonant_vowel_shin_sindot(c)
-            || is_apf_consonant_vowel_shin_dagesh_shindot(c)
-            || is_apf_consonant_vowel_shin_dagesh_sindot(c)
-            || is_apf_consonant_vowel_alef_patah(c)
-            || is_apf_consonant_vowel_alef_qamats(c)
-            || is_apf_consonant_vowel_alef_mapiq(c)
-            || is_apf_consonant_vowel_bet_dagesh(c)
-            || is_apf_consonant_vowel_gimmel_dagesh(c)
-            || is_apf_consonant_vowel_dalet_dagesh(c)
-            || is_apf_consonant_vowel_he_mapiq(c)
-            || is_apf_consonant_vowel_vav_dagesh(c)
-            || is_apf_consonant_vowel_zayin_dagesh(c)
-            || is_apf_consonant_vowel_tet_dagesh(c)
-            || is_apf_consonant_vowel_yod_dagesh(c)
-            || is_apf_consonant_vowel_final_kaf_dagesh(c)
-            || is_apf_consonant_vowel_kaf_dagesh(c)
-            || is_apf_consonant_vowel_lamed_dagesh(c)
-            || is_apf_consonant_vowel_mem_dagesh(c)
-            || is_apf_consonant_vowel_nun_dagesh(c)
-            || is_apf_consonant_vowel_samekh_dagesh(c)
-            || is_apf_consonant_vowel_final_pe_dagesh(c)
-            || is_apf_consonant_vowel_pe_dagesh(c)
-            || is_apf_consonant_vowel_tsadi_dagesh(c)
-            || is_apf_consonant_vowel_qof_dagesh(c)
-            || is_apf_consonant_vowel_resh_dagesh(c)
-            || is_apf_consonant_vowel_shin_dagesh(c)
-            || is_apf_consonant_vowel_tav_dagesh(c)
-            || is_apf_consonant_vowel_vav_holam(c)
-            || is_apf_consonant_vowel_bet_rafe(c)
-            || is_apf_consonant_vowel_kaf_rafe(c)
-            || is_apf_consonant_vowel_pe_rafe(c)
-    }
-
-    /*
-     *   apf point - (1x)
-     */
-    /// Checks if the given character is an AFP point.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use hebrew_unicode_script::is_apf_point_reading_sign;
-    ///
-    /// let reading_sign = '\u{FB1E}';
-    /// assert!(is_apf_point_reading_sign(reading_sign));
-    /// ```
-    pub fn is_apf_point_reading_sign(c: char) -> bool {
-        // U+FB1E
-        is_apf_point_judeo_spanish_varika(c)
-    }
-
-    /*
-        apf ligatures - (2x)
-    */
-    /// Checks if the given character is an APF ligature.
-    ///
-    /// ```
-    /// use hebrew_unicode_script::is_apf_ligature;
-    ///
-    /// // HEBREW LIGATURE ALEF LAMED
-    /// let liga = 'ﭏ';
-    /// assert!(is_apf_ligature(liga));
-    ///
-    /// ```
-    pub fn is_apf_ligature(c: char) -> bool {
-        // U+FB4F + U+FB4F
-        is_apf_ligature_yiddisch_yod_yod_patah(c) || is_apf_ligature_alef_lamed(c)
-    }
-
-    /*
-     *   apf alternative -(2x)
-     */
-    /// Checks if the given character is an AFP alternative letter.
-    ///
-    /// # Example
-    ///
-    /// ```
-    /// use hebrew_unicode_script::is_apf_alternative;
-    ///
-    /// let afp_alternative = 'ﬠ';
-    /// assert!(is_apf_alternative(afp_alternative));
-    ///
-    /// ```
-    pub fn is_apf_alternative(c: char) -> bool {
-        // U+FB20  +  U+FB29
-        is_apf_consonant_alternative_ayin(c) || is_apf_letter_alternative_plus_sign(c)
+        is_hpf_consonant_vowel_yod_hiriq(c)
+            || is_hpf_consonant_vowel_shin_shin_dot(c)
+            || is_hpf_consonant_vowel_shin_sin_dot(c)
+            || is_hpf_consonant_vowel_shin_dagesh_shin_dot(c)
+            || is_hpf_consonant_vowel_shin_dagesh_sin_dot(c)
+            || is_hpf_consonant_vowel_alef_patah(c)
+            || is_hpf_consonant_vowel_alef_qamats(c)
+            || is_hpf_consonant_vowel_alef_mapiq(c)
+            || is_hpf_consonant_vowel_bet_dagesh(c)
+            || is_hpf_consonant_vowel_gimmel_dagesh(c)
+            || is_hpf_consonant_vowel_dalet_dagesh(c)
+            || is_hpf_consonant_vowel_he_mapiq(c)
+            || is_hpf_consonant_vowel_vav_dagesh(c)
+            || is_hpf_consonant_vowel_zayin_dagesh(c)
+            || is_hpf_consonant_vowel_tet_dagesh(c)
+            || is_hpf_consonant_vowel_yod_dagesh(c)
+            || is_hpf_consonant_vowel_final_kaf_dagesh(c)
+            || is_hpf_consonant_vowel_kaf_dagesh(c)
+            || is_hpf_consonant_vowel_lamed_dagesh(c)
+            || is_hpf_consonant_vowel_mem_dagesh(c)
+            || is_hpf_consonant_vowel_nun_dagesh(c)
+            || is_hpf_consonant_vowel_samekh_dagesh(c)
+            || is_hpf_consonant_vowel_final_pe_dagesh(c)
+            || is_hpf_consonant_vowel_pe_dagesh(c)
+            || is_hpf_consonant_vowel_tsadi_dagesh(c)
+            || is_hpf_consonant_vowel_qof_dagesh(c)
+            || is_hpf_consonant_vowel_resh_dagesh(c)
+            || is_hpf_consonant_vowel_shin_dagesh(c)
+            || is_hpf_consonant_vowel_tav_dagesh(c)
+            || is_hpf_consonant_vowel_vav_holam(c)
+            || is_hpf_consonant_vowel_bet_rafe(c)
+            || is_hpf_consonant_vowel_kaf_rafe(c)
+            || is_hpf_consonant_vowel_pe_rafe(c)
     }
 
     /*
@@ -604,26 +576,82 @@ pub mod unicode_block_alphabetic_presentation_forms {
     /// # Example
     ///
     /// ```
-    /// use hebrew_unicode_script::is_apf_consonant_wide;
+    /// use hebrew_unicode_script::is_hpf_consonant_wide;
     ///
     /// let afp_wide = '\u{FB21}';
-    /// assert!(is_apf_consonant_wide(afp_wide));
+    /// assert!(is_hpf_consonant_wide(afp_wide));
     ///
     /// let non_afp_wide = '\u{FB29}';
-    /// assert!(!is_apf_consonant_wide(non_afp_wide));
+    /// assert!(!is_hpf_consonant_wide(non_afp_wide));
     /// ```
-    pub fn is_apf_consonant_wide(c: char) -> bool {
+    pub fn is_hpf_consonant_wide(c: char) -> bool {
         // U+FB21 .. U+FB28
-        is_apf_consonant_wide_alef(c)
-            || is_apf_consonant_wide_dalet(c)
-            || is_apf_consonant_wide_he(c)
-            || is_apf_consonant_wide_kaf(c)
-            || is_apf_consonant_wide_lamed(c)
-            || is_apf_consonant_wide_final_mem(c)
-            || is_apf_consonant_wide_resh(c)
-            || is_apf_consonant_wide_tav(c)
+        is_hpf_consonant_wide_alef(c)
+            || is_hpf_consonant_wide_dalet(c)
+            || is_hpf_consonant_wide_he(c)
+            || is_hpf_consonant_wide_kaf(c)
+            || is_hpf_consonant_wide_lamed(c)
+            || is_hpf_consonant_wide_final_mem(c)
+            || is_hpf_consonant_wide_resh(c)
+            || is_hpf_consonant_wide_tav(c)
+    }
+
+    /*
+     *   apf alternative -(2x)
+     */
+    /// Checks if the given character is an AFP alternative letter.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// use hebrew_unicode_script::is_hpf_consonant_alternatives;
+    ///
+    /// let afp_alternative = 'ﬠ';
+    /// assert!(is_hpf_consonant_alternatives(afp_alternative));
+    ///
+    /// ```
+    pub fn is_hpf_consonant_alternative(c: char) -> bool {
+        // U+FB20  +  U+FB29
+        is_hpf_consonant_alternative_ayin(c) || is_hpf_letter_alternative_plus_sign(c)
+    }
+
+    /*
+     *   apf point - (1x)
+     */
+    /// Checks if the given character is an AFP point.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// use hebrew_unicode_script::is_hpf_point_reading_sign;
+    ///
+    /// let reading_sign = '\u{FB1E}';
+    /// assert!(is_hpf_point_reading_sign(reading_sign));
+    /// ```
+    pub fn is_hpf_point_reading_sign(c: char) -> bool {
+        // U+FB1E
+        is_hpf_point_judeo_spanish_varika(c)
+    }
+
+    /*
+        apf ligatures - (2x)
+    */
+    /// Checks if the given character is an APF ligature.
+    ///
+    /// ```
+    /// use hebrew_unicode_script::is_hpf_ligature;
+    ///
+    /// // HEBREW LIGATURE ALEF LAMED
+    /// let liga = 'ﭏ';
+    /// assert!(is_hpf_ligature(liga));
+    ///
+    /// ```
+    pub fn is_hpf_ligature(c: char) -> bool {
+        // U+FB4F + U+FB4F
+        is_hpf_ligature_yiddish_yod_yod_patah(c) || is_hpf_ligature_alef_lamed(c)
     }
 }
+
 #[cfg(test)]
 mod test_functions {
     use crate::*;
@@ -667,13 +695,13 @@ mod test_functions {
     }
 
     #[test]
-    fn test_script_hebrew_ligature_yiddisch() {
+    fn test_script_hebrew_ligatures_yiddish() {
         let test_str = "װױײ";
         for c in test_str.chars() {
-            assert!(is_script_hbr_ligature_yiddisch(c));
+            assert!(is_script_hbr_ligature_yiddish(c));
         }
         let liga_yiddish = '\u{FB1F}';
-        assert!(is_script_hbr_ligature_yiddisch(liga_yiddish));
+        assert!(is_script_hbr_ligature_yiddish(liga_yiddish));
     }
 
     // Unicode Block 'Hebrew'
@@ -694,14 +722,12 @@ mod test_functions {
     }
     #[test]
     fn test_hbr_point() {
-        // TODO
         //let test_str = "בְבֱבֲבֳבִבֵבֶבַבָבֹבֺבֻבּבֽבֿבׁבׂבׇ";
         let test_str = "אַ";
         check_points(test_str);
     }
     #[test]
     fn test_hbr_point_vowel() {
-        // TODO
         assert!(is_hbr_point_vowel('ֶ'));
     }
     #[test]
@@ -755,7 +781,7 @@ mod test_functions {
 
     // Unicode Block 'Alphabetic Presentation Form'
     #[test]
-    fn test_apf_consonant() {
+    fn test_hpf_consonant() {
         let test_ch = '\u{FB20}'; // HEBREW LETTER ALTERNATIVE AYIN
 
         // unicode script 'Hebrew'
@@ -763,7 +789,7 @@ mod test_functions {
         assert!(!is_script_hbr_point(test_ch));
         assert!(!is_script_hbr_point_reading_sign(test_ch));
         assert!(is_script_hbr_consonant(test_ch));
-        assert!(!is_script_hbr_ligature_yiddisch(test_ch));
+        assert!(!is_script_hbr_ligature_yiddish(test_ch));
         assert!(!is_script_hbr_ligature(test_ch));
 
         // unicode block Hebrew
@@ -777,23 +803,23 @@ mod test_functions {
         assert!(!is_hbr_ligature_yiddish(test_ch));
 
         // unicode block 'Alphabetic Presentation Form'
-        assert!(!is_apf_consonant_with_vowel(test_ch));
+        assert!(!is_hpf_consonant_with_vowel(test_ch));
         assert!(!is_hbr_point(test_ch));
-        assert!(!is_apf_ligature(test_ch));
-        assert!(is_apf_alternative(test_ch));
-        assert!(!is_apf_consonant_wide(test_ch));
+        assert!(!is_hpf_ligature(test_ch));
+        assert!(is_hpf_consonant_alternative(test_ch));
+        assert!(!is_hpf_consonant_wide(test_ch));
     }
 
     #[test]
-    fn test_apf_consonant_with_vowel() {
+    fn test_hpf_consonant_with_vowel() {
         let test_ch = '\u{FB1D}'; // HEBREW LETTER YOD WITH HIRIQ
 
         // unicode script 'Hebrew'
         assert!(is_script_hbr(test_ch));
         assert!(!is_script_hbr_point(test_ch));
         assert!(!is_script_hbr_point_reading_sign(test_ch));
-        assert!(!is_script_hbr_consonant(test_ch));
-        assert!(!is_script_hbr_ligature_yiddisch(test_ch));
+        assert!(!is_script_hbr_consonant(test_ch)); // TODO
+        assert!(!is_script_hbr_ligature_yiddish(test_ch));
         assert!(!is_script_hbr_ligature(test_ch));
 
         // unicode block Hebrew
@@ -807,20 +833,19 @@ mod test_functions {
         assert!(!is_hbr_ligature_yiddish(test_ch));
 
         // unicode block 'Alphabetic Presentation Form'
-        assert!(is_apf_consonant_with_vowel(test_ch));
+        assert!(is_hpf_consonant_with_vowel(test_ch));
         assert!(!is_hbr_point(test_ch));
-        assert!(!is_apf_ligature(test_ch));
-        assert!(!is_apf_alternative(test_ch));
-        assert!(!is_apf_consonant_wide(test_ch));
+        assert!(!is_hpf_ligature(test_ch));
+        assert!(!is_hpf_consonant_alternative(test_ch));
+        assert!(!is_hpf_consonant_wide(test_ch));
     }
 
     #[test]
-    fn test_apf_point_reading_sign() {
-        // TODO
+    fn test_hpf_point_reading_sign() {
         let test_ch = '\u{FB1E}'; // HEBREW POINT JUDEO-SPANISH VARIKA
 
         // unicode script 'Hebrew'src/function_api.rs:893:9
-        assert!(!is_script_hbr_ligature_yiddisch(test_ch));
+        assert!(!is_script_hbr_ligature_yiddish(test_ch));
         assert!(!is_script_hbr_ligature(test_ch));
 
         // unicode block Hebrew
@@ -837,16 +862,15 @@ mod test_functions {
         assert!(!is_hbr_ligature_yiddish(test_ch));
 
         // unicode block 'Alphabetic Presentation Form'
-        assert!(!is_apf_consonant_with_vowel(test_ch));
-        assert!(is_apf_point_reading_sign(test_ch));
-        assert!(!is_apf_ligature(test_ch));
-        assert!(!is_apf_alternative(test_ch));
-        assert!(!is_apf_consonant_wide(test_ch));
+        assert!(!is_hpf_consonant_with_vowel(test_ch));
+        assert!(is_hpf_point_reading_sign(test_ch));
+        assert!(!is_hpf_ligature(test_ch));
+        assert!(!is_hpf_consonant_alternative(test_ch));
+        assert!(!is_hpf_consonant_wide(test_ch));
     }
 
     #[test]
-    fn test_apf_ligature() {
-        // TODO
+    fn test_hpf_ligature() {
         let test_ch = '\u{FB4F}'; // HEBREW LIGATURE ALEF LAMED
 
         // unicode script 'Hebrew'
@@ -854,7 +878,7 @@ mod test_functions {
         assert!(!is_script_hbr_point(test_ch));
         assert!(!is_script_hbr_point_reading_sign(test_ch));
         assert!(!is_script_hbr_consonant(test_ch));
-        assert!(!is_script_hbr_ligature_yiddisch(test_ch));
+        assert!(!is_script_hbr_ligature_yiddish(test_ch));
         assert!(is_script_hbr_ligature(test_ch));
 
         // unicode block Hebrew
@@ -868,24 +892,23 @@ mod test_functions {
         assert!(!is_hbr_ligature_yiddish(test_ch));
 
         // unicode block 'Alphabetic Presentation Form'
-        assert!(!is_apf_consonant_with_vowel(test_ch));
+        assert!(!is_hpf_consonant_with_vowel(test_ch));
         assert!(!is_hbr_point(test_ch));
-        assert!(is_apf_ligature(test_ch));
-        assert!(!is_apf_alternative(test_ch));
-        assert!(!is_apf_consonant_wide(test_ch));
+        assert!(is_hpf_ligature(test_ch));
+        assert!(!is_hpf_consonant_alternative(test_ch));
+        assert!(!is_hpf_consonant_wide(test_ch));
     }
 
     #[test]
-    fn test_apf_alternative() {
-        // TODO
+    fn test_hpf_alternative() {
         let test_ch = '\u{FB29}'; // HEBREW LETTER ALTERNATIVE PLUS SIGN
 
         // unicode script 'Hebrew'
         assert!(is_script_hbr(test_ch));
         assert!(!is_script_hbr_point(test_ch));
         assert!(!is_script_hbr_point_reading_sign(test_ch));
-        assert!(!is_script_hbr_consonant(test_ch));
-        assert!(!is_script_hbr_ligature_yiddisch(test_ch));
+        assert!(!is_script_hbr_consonant(test_ch)); //TODO
+        assert!(!is_script_hbr_ligature_yiddish(test_ch));
         assert!(!is_script_hbr_ligature(test_ch));
 
         // unicode block Hebrew
@@ -899,15 +922,15 @@ mod test_functions {
         assert!(!is_hbr_ligature_yiddish(test_ch));
 
         // unicode block 'Alphabetic Presentation Form'
-        assert!(!is_apf_consonant_with_vowel(test_ch));
+        assert!(!is_hpf_consonant_with_vowel(test_ch));
         assert!(!is_hbr_point(test_ch));
-        assert!(!is_apf_ligature(test_ch));
-        assert!(is_apf_alternative(test_ch));
-        assert!(!is_apf_consonant_wide(test_ch));
+        assert!(!is_hpf_ligature(test_ch));
+        assert!(is_hpf_consonant_alternative(test_ch));
+        assert!(!is_hpf_consonant_wide(test_ch));
     }
 
     #[test]
-    fn test_apf_consonant_wide() {
+    fn test_hpf_consonant_wide() {
         let test_ch = '\u{FB28}'; // HEBREW LETTER WIDE TAV
 
         // unicode script 'Hebrew'
@@ -915,7 +938,7 @@ mod test_functions {
         assert!(!is_script_hbr_point(test_ch));
         assert!(!is_script_hbr_point_reading_sign(test_ch));
         assert!(is_script_hbr_consonant(test_ch));
-        assert!(!is_script_hbr_ligature_yiddisch(test_ch));
+        assert!(!is_script_hbr_ligature_yiddish(test_ch));
         assert!(!is_script_hbr_ligature(test_ch));
 
         // unicode block Hebrew
@@ -929,11 +952,11 @@ mod test_functions {
         assert!(!is_hbr_ligature_yiddish(test_ch));
 
         // unicode block 'Alphabetic Presentation Form'
-        assert!(!is_apf_consonant_with_vowel(test_ch));
+        assert!(!is_hpf_consonant_with_vowel(test_ch));
         assert!(!is_hbr_point(test_ch));
-        assert!(!is_apf_ligature(test_ch));
-        assert!(!is_apf_alternative(test_ch));
-        assert!(is_apf_consonant_wide(test_ch));
+        assert!(!is_hpf_ligature(test_ch));
+        assert!(!is_hpf_consonant_alternative(test_ch));
+        assert!(is_hpf_consonant_wide(test_ch));
     }
 
     // supporting functions

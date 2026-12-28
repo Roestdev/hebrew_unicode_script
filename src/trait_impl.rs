@@ -1,9 +1,17 @@
-//use crate::collections_api::unicode_block_alphabetic_presentation_form::*;
-//use crate::collections_api::unicode_block_hebrew::*;
-//use crate::collections_api::unicode_script_hebrew::*;
+//! `impl HebrewUnicodeScript for char`.
+//!
+//! A pure forwarding layer: each method dereferences `&self` and calls the
+//! identically named free function re-exported at the crate root. No logic
+//! lives here, so the free functions remain the single source of truth and
+//! the two APIs cannot drift apart.
+//!
+//! The `#[cfg(test)]` module below asserts `false` for `'a'` on every method
+//! (a smoke test for accidental always-true returns) and then exercises every
+//! consonant, point, accent, mark, punctuation and presentation-form
+//! predicate through the trait, one codepoint each.
+
 use crate::*;
-/// A trait for identification and validation of Hebrew characters
-///
+
 impl HebrewUnicodeScript for char {
     // source:: collections_api.rs
     // module:: Unicode Script Hebrew
@@ -20,8 +28,8 @@ impl HebrewUnicodeScript for char {
     fn is_script_hbr_consonant(&self) -> bool {
         is_script_hbr_consonant(*self)
     }
-    fn is_script_hbr_ligature_yiddisch(&self) -> bool {
-        is_script_hbr_ligature_yiddisch(*self)
+    fn is_script_hbr_ligature_yiddish(&self) -> bool {
+        is_script_hbr_ligature_yiddish(*self)
     }
     fn is_script_hbr_ligature(&self) -> bool {
         is_script_hbr_ligature(*self)
@@ -70,26 +78,26 @@ impl HebrewUnicodeScript for char {
     // source:: collections_api.rs
     // module:: Unicode Block Alphabetic Presentation Form
 
-    fn is_apf_block(&self) -> bool {
-        is_apf_block(*self)
+    fn is_hebrew_presentation_form(&self) -> bool {
+        is_hebrew_presentation_form(*self)
     }
-    fn is_apf_consonant(&self) -> bool {
-        is_apf_consonant(*self)
+    fn is_hpf_consonant(&self) -> bool {
+        is_hpf_consonant(*self)
     }
-    fn is_apf_consonant_with_vowel(&self) -> bool {
-        is_apf_consonant_with_vowel(*self)
+    fn is_hpf_consonant_with_vowel(&self) -> bool {
+        is_hpf_consonant_with_vowel(*self)
     }
-    fn is_apf_point_reading_sign(&self) -> bool {
-        is_apf_point_reading_sign(*self)
+    fn is_hpf_point_reading_sign(&self) -> bool {
+        is_hpf_point_reading_sign(*self)
     }
-    fn is_apf_ligature(&self) -> bool {
-        is_apf_ligature(*self)
+    fn is_hpf_ligature(&self) -> bool {
+        is_hpf_ligature(*self)
     }
-    fn is_apf_alternative(&self) -> bool {
-        is_apf_alternative(*self)
+    fn is_hpf_consonant_alternatives(&self) -> bool {
+        is_hpf_consonant_alternative(*self)
     }
-    fn is_apf_consonant_wide(&self) -> bool {
-        is_apf_consonant_wide(*self)
+    fn is_hpf_consonant_wide(&self) -> bool {
+        is_hpf_consonant_wide(*self)
     }
 
     fn is_hbr_consonant_alef(&self) -> bool {
@@ -227,6 +235,12 @@ impl HebrewUnicodeScript for char {
     fn is_hbr_point_qamats_qatan(&self) -> bool {
         is_hbr_point_qamats_qatan(*self)
     }
+    fn is_hbr_point_sheva_na_mudgash(&self) -> bool {
+        is_hbr_point_sheva_na_mudgash(*self)
+    }
+    fn is_hbr_point_dagesh_hazaq_mudgash(&self) -> bool {
+        is_hbr_point_dagesh_hazaq_mudgash(*self)
+    }
     fn is_hbr_accent_etnahta(&self) -> bool {
         is_hbr_accent_etnahta(*self)
     }
@@ -347,155 +361,155 @@ impl HebrewUnicodeScript for char {
     fn is_hbr_yod_triangle(&self) -> bool {
         is_hbr_yod_triangle(*self)
     }
-    fn is_hbr_ligature_yiddisch_double_vav(&self) -> bool {
-        is_hbr_ligature_yiddisch_double_vav(*self)
+    fn is_hbr_ligature_yiddish_double_vav(&self) -> bool {
+        is_hbr_ligature_yiddish_double_vav(*self)
     }
-    fn is_hbr_ligature_yiddisch_vav_yod(&self) -> bool {
-        is_hbr_ligature_yiddisch_vav_yod(*self)
+    fn is_hbr_ligature_yiddish_vav_yod(&self) -> bool {
+        is_hbr_ligature_yiddish_vav_yod(*self)
     }
-    fn is_hbr_ligature_yiddisch_double_yod(&self) -> bool {
-        is_hbr_ligature_yiddisch_double_yod(*self)
+    fn is_hbr_ligature_yiddish_double_yod(&self) -> bool {
+        is_hbr_ligature_yiddish_double_yod(*self)
     }
 
     // source:: unicode_block_apf.rs
 
-    fn is_apf_point_judeo_spanish_varika(&self) -> bool {
-        is_apf_point_judeo_spanish_varika(*self)
+    fn is_hpf_point_judeo_spanish_varika(&self) -> bool {
+        is_hpf_point_judeo_spanish_varika(*self)
     }
-    fn is_apf_consonant_vowel_yod_hiriq(&self) -> bool {
-        is_apf_consonant_vowel_yod_hiriq(*self)
+    fn is_hpf_consonant_vowel_yod_hiriq(&self) -> bool {
+        is_hpf_consonant_vowel_yod_hiriq(*self)
     }
-    fn is_apf_consonant_vowel_shin_shindot(&self) -> bool {
-        is_apf_consonant_vowel_shin_shindot(*self)
+    fn is_hpf_consonant_vowel_shin_shin_dot(&self) -> bool {
+        is_hpf_consonant_vowel_shin_shin_dot(*self)
     }
-    fn is_apf_consonant_vowel_shin_sindot(&self) -> bool {
-        is_apf_consonant_vowel_shin_sindot(*self)
+    fn is_hpf_consonant_vowel_shin_sin_dot(&self) -> bool {
+        is_hpf_consonant_vowel_shin_sin_dot(*self)
     }
-    fn is_apf_consonant_vowel_shin_dagesh_shindot(&self) -> bool {
-        is_apf_consonant_vowel_shin_dagesh_shindot(*self)
+    fn is_hpf_consonant_vowel_shin_dagesh_shin_dot(&self) -> bool {
+        is_hpf_consonant_vowel_shin_dagesh_shin_dot(*self)
     }
-    fn is_apf_consonant_vowel_shin_dagesh_sindot(&self) -> bool {
-        is_apf_consonant_vowel_shin_dagesh_sindot(*self)
+    fn is_hpf_consonant_vowel_shin_dagesh_sin_dot(&self) -> bool {
+        is_hpf_consonant_vowel_shin_dagesh_sin_dot(*self)
     }
-    fn is_apf_consonant_vowel_alef_patah(&self) -> bool {
-        is_apf_consonant_vowel_alef_patah(*self)
+    fn is_hpf_consonant_vowel_alef_patah(&self) -> bool {
+        is_hpf_consonant_vowel_alef_patah(*self)
     }
-    fn is_apf_consonant_vowel_alef_qamats(&self) -> bool {
-        is_apf_consonant_vowel_alef_qamats(*self)
+    fn is_hpf_consonant_vowel_alef_qamats(&self) -> bool {
+        is_hpf_consonant_vowel_alef_qamats(*self)
     }
-    fn is_apf_consonant_vowel_alef_mapiq(&self) -> bool {
-        is_apf_consonant_vowel_alef_mapiq(*self)
+    fn is_hpf_consonant_vowel_alef_mapiq(&self) -> bool {
+        is_hpf_consonant_vowel_alef_mapiq(*self)
     }
-    fn is_apf_consonant_vowel_bet_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_bet_dagesh(*self)
+    fn is_hpf_consonant_vowel_bet_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_bet_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_gimmel_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_gimmel_dagesh(*self)
+    fn is_hpf_consonant_vowel_gimmel_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_gimmel_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_dalet_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_dalet_dagesh(*self)
+    fn is_hpf_consonant_vowel_dalet_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_dalet_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_he_mapiq(&self) -> bool {
-        is_apf_consonant_vowel_he_mapiq(*self)
+    fn is_hpf_consonant_vowel_he_mapiq(&self) -> bool {
+        is_hpf_consonant_vowel_he_mapiq(*self)
     }
-    fn is_apf_consonant_vowel_vav_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_vav_dagesh(*self)
+    fn is_hpf_consonant_vowel_vav_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_vav_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_zayin_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_zayin_dagesh(*self)
+    fn is_hpf_consonant_vowel_zayin_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_zayin_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_tet_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_tet_dagesh(*self)
+    fn is_hpf_consonant_vowel_tet_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_tet_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_yod_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_yod_dagesh(*self)
+    fn is_hpf_consonant_vowel_yod_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_yod_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_final_kaf_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_final_kaf_dagesh(*self)
+    fn is_hpf_consonant_vowel_final_kaf_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_final_kaf_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_kaf_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_kaf_dagesh(*self)
+    fn is_hpf_consonant_vowel_kaf_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_kaf_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_lamed_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_lamed_dagesh(*self)
+    fn is_hpf_consonant_vowel_lamed_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_lamed_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_mem_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_mem_dagesh(*self)
+    fn is_hpf_consonant_vowel_mem_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_mem_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_nun_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_nun_dagesh(*self)
+    fn is_hpf_consonant_vowel_nun_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_nun_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_samekh_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_samekh_dagesh(*self)
+    fn is_hpf_consonant_vowel_samekh_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_samekh_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_final_pe_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_final_pe_dagesh(*self)
+    fn is_hpf_consonant_vowel_final_pe_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_final_pe_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_pe_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_pe_dagesh(*self)
+    fn is_hpf_consonant_vowel_pe_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_pe_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_tsadi_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_tsadi_dagesh(*self)
+    fn is_hpf_consonant_vowel_tsadi_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_tsadi_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_qof_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_qof_dagesh(*self)
+    fn is_hpf_consonant_vowel_qof_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_qof_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_resh_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_resh_dagesh(*self)
+    fn is_hpf_consonant_vowel_resh_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_resh_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_shin_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_shin_dagesh(*self)
+    fn is_hpf_consonant_vowel_shin_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_shin_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_tav_dagesh(&self) -> bool {
-        is_apf_consonant_vowel_tav_dagesh(*self)
+    fn is_hpf_consonant_vowel_tav_dagesh(&self) -> bool {
+        is_hpf_consonant_vowel_tav_dagesh(*self)
     }
-    fn is_apf_consonant_vowel_vav_holam(&self) -> bool {
-        is_apf_consonant_vowel_vav_holam(*self)
+    fn is_hpf_consonant_vowel_vav_holam(&self) -> bool {
+        is_hpf_consonant_vowel_vav_holam(*self)
     }
-    fn is_apf_consonant_vowel_bet_rafe(&self) -> bool {
-        is_apf_consonant_vowel_bet_rafe(*self)
+    fn is_hpf_consonant_vowel_bet_rafe(&self) -> bool {
+        is_hpf_consonant_vowel_bet_rafe(*self)
     }
-    fn is_apf_consonant_vowel_kaf_rafe(&self) -> bool {
-        is_apf_consonant_vowel_kaf_rafe(*self)
+    fn is_hpf_consonant_vowel_kaf_rafe(&self) -> bool {
+        is_hpf_consonant_vowel_kaf_rafe(*self)
     }
-    fn is_apf_consonant_vowel_pe_rafe(&self) -> bool {
-        is_apf_consonant_vowel_pe_rafe(*self)
+    fn is_hpf_consonant_vowel_pe_rafe(&self) -> bool {
+        is_hpf_consonant_vowel_pe_rafe(*self)
     }
-    fn is_apf_consonant_alternative_ayin(&self) -> bool {
-        is_apf_consonant_alternative_ayin(*self)
+    fn is_hpf_consonant_alternative_ayin(&self) -> bool {
+        is_hpf_consonant_alternative_ayin(*self)
     }
-    fn is_apf_letter_alternative_plus_sign(&self) -> bool {
-        is_apf_letter_alternative_plus_sign(*self)
+    fn is_hpf_letter_alternative_plus_sign(&self) -> bool {
+        is_hpf_letter_alternative_plus_sign(*self)
     }
-    fn is_apf_consonant_wide_alef(&self) -> bool {
-        is_apf_consonant_wide_alef(*self)
+    fn is_hpf_consonant_wide_alef(&self) -> bool {
+        is_hpf_consonant_wide_alef(*self)
     }
-    fn is_apf_consonant_wide_dalet(&self) -> bool {
-        is_apf_consonant_wide_dalet(*self)
+    fn is_hpf_consonant_wide_dalet(&self) -> bool {
+        is_hpf_consonant_wide_dalet(*self)
     }
-    fn is_apf_consonant_wide_he(&self) -> bool {
-        is_apf_consonant_wide_he(*self)
+    fn is_hpf_consonant_wide_he(&self) -> bool {
+        is_hpf_consonant_wide_he(*self)
     }
-    fn is_apf_consonant_wide_kaf(&self) -> bool {
-        is_apf_consonant_wide_kaf(*self)
+    fn is_hpf_consonant_wide_kaf(&self) -> bool {
+        is_hpf_consonant_wide_kaf(*self)
     }
-    fn is_apf_consonant_wide_lamed(&self) -> bool {
-        is_apf_consonant_wide_lamed(*self)
+    fn is_hpf_consonant_wide_lamed(&self) -> bool {
+        is_hpf_consonant_wide_lamed(*self)
     }
-    fn is_apf_consonant_wide_final_mem(&self) -> bool {
-        is_apf_consonant_wide_final_mem(*self)
+    fn is_hpf_consonant_wide_final_mem(&self) -> bool {
+        is_hpf_consonant_wide_final_mem(*self)
     }
-    fn is_apf_consonant_wide_resh(&self) -> bool {
-        is_apf_consonant_wide_resh(*self)
+    fn is_hpf_consonant_wide_resh(&self) -> bool {
+        is_hpf_consonant_wide_resh(*self)
     }
-    fn is_apf_consonant_wide_tav(&self) -> bool {
-        is_apf_consonant_wide_tav(*self)
+    fn is_hpf_consonant_wide_tav(&self) -> bool {
+        is_hpf_consonant_wide_tav(*self)
     }
-    fn is_apf_ligature_yiddisch_yod_yod_patah(&self) -> bool {
-        is_apf_ligature_yiddisch_yod_yod_patah(*self)
+    fn is_hpf_ligature_yiddish_yod_yod_patah(&self) -> bool {
+        is_hpf_ligature_yiddish_yod_yod_patah(*self)
     }
-    fn is_apf_ligature_alef_lamed(&self) -> bool {
-        is_apf_ligature_alef_lamed(*self)
+    fn is_hpf_ligature_alef_lamed(&self) -> bool {
+        is_hpf_ligature_alef_lamed(*self)
     }
 }
 
@@ -523,12 +537,12 @@ mod test_ {
     }
 
     #[test]
-    fn test_script_hebrew_ligature_yiddisch() {
-        assert!(!'a'.is_script_hbr_ligature_yiddisch());
+    fn test_script_hebrew_ligatures_yiddish() {
+        assert!(!'a'.is_script_hbr_ligature_yiddish());
     }
 
     #[test]
-    fn test_script_hebrew_ligature() {
+    fn test_script_hebrew_ligatures() {
         assert!(!'a'.is_script_hbr_ligature());
     }
     //unicode block Hebrew (collections)
@@ -593,38 +607,38 @@ mod test_ {
     }
     //unicode bolck APF (collections)
     #[test]
-    fn test_apf_block() {
-        assert!(!'a'.is_apf_block());
+    fn test_hpf_block() {
+        assert!(!'a'.is_hebrew_presentation_form());
     }
 
     #[test]
-    fn test_apf_point_reading_sign() {
-        assert!(!'a'.is_apf_point_reading_sign());
+    fn test_hpf_point_reading_sign() {
+        assert!(!'a'.is_hpf_point_reading_sign());
     }
 
     #[test]
-    fn test_apf_consonant() {
-        assert!(!'a'.is_apf_consonant());
+    fn test_hpf_consonant() {
+        assert!(!'a'.is_hpf_consonant());
     }
 
     #[test]
-    fn test_apf_alternative() {
-        assert!(!'a'.is_apf_alternative());
+    fn test_hpf_alternative() {
+        assert!(!'a'.is_hpf_consonant_alternatives());
     }
 
     #[test]
-    fn test_apf_consonant_wide() {
-        assert!(!'a'.is_apf_consonant_wide());
+    fn test_hpf_consonant_wide() {
+        assert!(!'a'.is_hpf_consonant_wide());
     }
 
     #[test]
-    fn test_apf_consonant_with_vowel() {
-        assert!(!'a'.is_apf_consonant_with_vowel());
+    fn test_hpf_consonant_with_vowel() {
+        assert!(!'a'.is_hpf_consonant_with_vowel());
     }
 
     #[test]
-    fn test_apf_ligature() {
-        assert!(!'a'.is_apf_ligature());
+    fn test_hpf_ligature() {
+        assert!(!'a'.is_hpf_ligature());
     }
 
     #[test]
@@ -734,61 +748,61 @@ mod test_ {
     #[test]
     fn test_hbr_block_misc() {
         assert!('\u{05EF}'.is_hbr_yod_triangle());
-        assert!('װ'.is_hbr_ligature_yiddisch_double_vav());
-        assert!('ױ'.is_hbr_ligature_yiddisch_vav_yod());
-        assert!('ײ'.is_hbr_ligature_yiddisch_double_yod());
+        assert!('װ'.is_hbr_ligature_yiddish_double_vav());
+        assert!('ױ'.is_hbr_ligature_yiddish_vav_yod());
+        assert!('ײ'.is_hbr_ligature_yiddish_double_yod());
     }
 
     #[test]
     fn test_apf() {
-        assert!('ﬞ'.is_apf_point_judeo_spanish_varika());
-        assert!('יִ'.is_apf_consonant_vowel_yod_hiriq());
-        assert!('שׁ'.is_apf_consonant_vowel_shin_shindot());
-        assert!('שׂ'.is_apf_consonant_vowel_shin_sindot());
-        assert!('שּׁ'.is_apf_consonant_vowel_shin_dagesh_shindot());
-        assert!('שּׂ'.is_apf_consonant_vowel_shin_dagesh_sindot());
-        assert!('אַ'.is_apf_consonant_vowel_alef_patah());
-        assert!('אָ'.is_apf_consonant_vowel_alef_qamats());
-        assert!('אּ'.is_apf_consonant_vowel_alef_mapiq());
+        assert!('ﬞ'.is_hpf_point_judeo_spanish_varika());
+        assert!('יִ'.is_hpf_consonant_vowel_yod_hiriq());
+        assert!('שׁ'.is_hpf_consonant_vowel_shin_shin_dot());
+        assert!('שׂ'.is_hpf_consonant_vowel_shin_sin_dot());
+        assert!('שּׁ'.is_hpf_consonant_vowel_shin_dagesh_shin_dot());
+        assert!('שּׂ'.is_hpf_consonant_vowel_shin_dagesh_sin_dot());
+        assert!('אַ'.is_hpf_consonant_vowel_alef_patah());
+        assert!('אָ'.is_hpf_consonant_vowel_alef_qamats());
+        assert!('אּ'.is_hpf_consonant_vowel_alef_mapiq());
 
-        assert!('בּ'.is_apf_consonant_vowel_bet_dagesh());
-        assert!('גּ'.is_apf_consonant_vowel_gimmel_dagesh());
-        assert!('דּ'.is_apf_consonant_vowel_dalet_dagesh());
-        assert!('הּ'.is_apf_consonant_vowel_he_mapiq());
-        assert!('וּ'.is_apf_consonant_vowel_vav_dagesh());
-        assert!('זּ'.is_apf_consonant_vowel_zayin_dagesh());
-        assert!('טּ'.is_apf_consonant_vowel_tet_dagesh());
-        assert!('יּ'.is_apf_consonant_vowel_yod_dagesh());
-        assert!('ךּ'.is_apf_consonant_vowel_final_kaf_dagesh());
-        assert!('כּ'.is_apf_consonant_vowel_kaf_dagesh());
-        assert!('לּ'.is_apf_consonant_vowel_lamed_dagesh());
-        assert!('מּ'.is_apf_consonant_vowel_mem_dagesh());
-        assert!('נּ'.is_apf_consonant_vowel_nun_dagesh());
-        assert!('סּ'.is_apf_consonant_vowel_samekh_dagesh());
-        assert!('ףּ'.is_apf_consonant_vowel_final_pe_dagesh());
-        assert!('פּ'.is_apf_consonant_vowel_pe_dagesh());
-        assert!('צּ'.is_apf_consonant_vowel_tsadi_dagesh());
-        assert!('קּ'.is_apf_consonant_vowel_qof_dagesh());
-        assert!('רּ'.is_apf_consonant_vowel_resh_dagesh());
-        assert!('שּ'.is_apf_consonant_vowel_shin_dagesh());
-        assert!('תּ'.is_apf_consonant_vowel_tav_dagesh());
-        assert!('וֹ'.is_apf_consonant_vowel_vav_holam());
-        assert!('בֿ'.is_apf_consonant_vowel_bet_rafe());
-        assert!('כֿ'.is_apf_consonant_vowel_kaf_rafe());
-        assert!('פֿ'.is_apf_consonant_vowel_pe_rafe());
-        assert!('ﬠ'.is_apf_consonant_alternative_ayin());
-        assert!('﬩'.is_apf_letter_alternative_plus_sign());
+        assert!('בּ'.is_hpf_consonant_vowel_bet_dagesh());
+        assert!('גּ'.is_hpf_consonant_vowel_gimmel_dagesh());
+        assert!('דּ'.is_hpf_consonant_vowel_dalet_dagesh());
+        assert!('הּ'.is_hpf_consonant_vowel_he_mapiq());
+        assert!('וּ'.is_hpf_consonant_vowel_vav_dagesh());
+        assert!('זּ'.is_hpf_consonant_vowel_zayin_dagesh());
+        assert!('טּ'.is_hpf_consonant_vowel_tet_dagesh());
+        assert!('יּ'.is_hpf_consonant_vowel_yod_dagesh());
+        assert!('ךּ'.is_hpf_consonant_vowel_final_kaf_dagesh());
+        assert!('כּ'.is_hpf_consonant_vowel_kaf_dagesh());
+        assert!('לּ'.is_hpf_consonant_vowel_lamed_dagesh());
+        assert!('מּ'.is_hpf_consonant_vowel_mem_dagesh());
+        assert!('נּ'.is_hpf_consonant_vowel_nun_dagesh());
+        assert!('סּ'.is_hpf_consonant_vowel_samekh_dagesh());
+        assert!('ףּ'.is_hpf_consonant_vowel_final_pe_dagesh());
+        assert!('פּ'.is_hpf_consonant_vowel_pe_dagesh());
+        assert!('צּ'.is_hpf_consonant_vowel_tsadi_dagesh());
+        assert!('קּ'.is_hpf_consonant_vowel_qof_dagesh());
+        assert!('רּ'.is_hpf_consonant_vowel_resh_dagesh());
+        assert!('שּ'.is_hpf_consonant_vowel_shin_dagesh());
+        assert!('תּ'.is_hpf_consonant_vowel_tav_dagesh());
+        assert!('וֹ'.is_hpf_consonant_vowel_vav_holam());
+        assert!('בֿ'.is_hpf_consonant_vowel_bet_rafe());
+        assert!('כֿ'.is_hpf_consonant_vowel_kaf_rafe());
+        assert!('פֿ'.is_hpf_consonant_vowel_pe_rafe());
+        assert!('ﬠ'.is_hpf_consonant_alternative_ayin());
+        assert!('﬩'.is_hpf_letter_alternative_plus_sign());
 
-        assert!('ﬡ'.is_apf_consonant_wide_alef());
-        assert!('ﬢ'.is_apf_consonant_wide_dalet());
-        assert!('ﬣ'.is_apf_consonant_wide_he());
+        assert!('ﬡ'.is_hpf_consonant_wide_alef());
+        assert!('ﬢ'.is_hpf_consonant_wide_dalet());
+        assert!('ﬣ'.is_hpf_consonant_wide_he());
 
-        assert!('ﬤ'.is_apf_consonant_wide_kaf());
-        assert!('ﬥ'.is_apf_consonant_wide_lamed());
-        assert!('ﬦ'.is_apf_consonant_wide_final_mem());
-        assert!('ﬧ'.is_apf_consonant_wide_resh());
-        assert!('ﬨ'.is_apf_consonant_wide_tav());
-        assert!('ײַ'.is_apf_ligature_yiddisch_yod_yod_patah());
-        assert!('ﭏ'.is_apf_ligature_alef_lamed());
+        assert!('ﬤ'.is_hpf_consonant_wide_kaf());
+        assert!('ﬥ'.is_hpf_consonant_wide_lamed());
+        assert!('ﬦ'.is_hpf_consonant_wide_final_mem());
+        assert!('ﬧ'.is_hpf_consonant_wide_resh());
+        assert!('ﬨ'.is_hpf_consonant_wide_tav());
+        assert!('ײַ'.is_hpf_ligature_yiddish_yod_yod_patah());
+        assert!('ﭏ'.is_hpf_ligature_alef_lamed());
     }
 }

@@ -1,4 +1,29 @@
-pub mod hebrew_consonants {
+//! The Hebrew block, U+0590–U+05FF, codepoint by codepoint.
+//!
+//! Every codepoint assigned in the block (as of Unicode 18.0, including the
+//! two points added in that release, U+05C8 SHEVA NA MUDGASH and U+05C9
+//! DAGESH HAZAQ MUDGASH) is exposed as its own public predicate taking a
+//! `char`. Each is a single `matches!` against one scalar value, so the
+//! functions are cheap enough to use in tight validation loops and are all
+//! `const`-free, pure and allocation-free.
+//!
+//! The block is split by role:
+//!
+//! | Submodule | Codepoints |
+//! |---|---|
+//! | [`hebrew_accents`] | U+0591–U+05AE, the cantillation marks |
+//! | [`hebrew_marks`] | U+05AF, U+05C4, U+05C5 |
+//! | [`hebrew_points`] | U+05B0–U+05C7 plus U+05C8/U+05C9 (niqqud, dagesh, meteg, rafe, shin/sin dots) |
+//! | [`hebrew_punctuations`] | U+05BE, U+05C0, U+05C3, U+05C6, U+05F3, U+05F4 |
+//! | [`hebrew_consonants`] | U+05D0–U+05EA, including the five final forms |
+//! | [`hebrew_misc`] | U+05EF yod triangle, U+05F0–U+05F2 Yiddish ligatures |
+//!
+//! Group-level unions (`is_hbr_consonant`, `is_hbr_consonant_normal`,
+//! `is_hbr_consonant_final`, `is_hbr_point`, …) are not defined here; they
+//! live in `collections.rs` and compose these predicates.
+
+/// HEBREW LETTER … — the 27 consonants, U+05D0–U+05EA, including final forms
+pub mod hebrew_consonant {
     /// Checks if the given character is a HBR consonant alef.
     ///
     /// # Example
@@ -351,7 +376,9 @@ pub mod hebrew_consonants {
         matches!(c, '\u{05EA}')
     }
 }
-pub mod hebrew_points {
+
+// Niqqud and reading signs, U+05B0–U+05C9.
+pub mod hebrew_point {
     /// Checks if the given character is a HBR point sheva.
     ///
     /// # Example
@@ -559,7 +586,7 @@ pub mod hebrew_points {
         // U+05C1
         matches!(c, '\u{05C1}')
     }
-    /// Checks if the given character is a HBR point sin-dot.
+    /// Checks if the given character is a HBR point sin-dot
     ///
     /// # Example
     /// ```
@@ -572,7 +599,7 @@ pub mod hebrew_points {
         // U+05C2
         matches!(c, '\u{05C2}')
     }
-    /// Checks if the given character is a HBR point qamats-qatan.
+    /// Checks if the given character is a HBR point qamats-qatan
     ///
     /// # Example
     /// ```
@@ -585,8 +612,38 @@ pub mod hebrew_points {
         // U+05C7
         matches!(c, '\u{05C7}')
     }
+    /// Checks if the given character is a HBR point sjeva na mudgash
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_point_sheva_na_mudgash;
+    ///
+    /// let point = '\u{05C8}';
+    /// assert!(is_hbr_point_sheva_na_mudgash(point));
+    /// ```
+    pub fn is_hbr_point_sheva_na_mudgash(c: char) -> bool {
+        // U+05C8
+        matches!(c, '\u{05C8}')
+    }
+    /// Checks if the given character is a HBR point dages hazaq mudgash
+    ///
+    /// Used in texts that distinhuish dagesh hazaq from dagesh qal
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_point_dagesh_hazaq_mudgash;
+    ///
+    /// let point = '\u{05C9}';
+    /// assert!(is_hbr_point_dagesh_hazaq_mudgash(point));
+    /// ```
+    pub fn is_hbr_point_dagesh_hazaq_mudgash(c: char) -> bool {
+        // U+05C9
+        matches!(c, '\u{05C9}')
+    }
 }
-pub mod hebrew_accents {
+
+/// Cantillation marks (accents), U+0591–U+05AE.
+pub mod hebrew_accent {
 
     /// Checks if the given character is a HBR accent etnahta.
     ///
@@ -979,7 +1036,9 @@ pub mod hebrew_accents {
         matches!(c, '\u{05AE}')
     }
 }
-pub mod hebrew_marks {
+
+/// Masora marks: masora circle, upper dot, lower dot (U+05AF, U+05C4, U+05C5).
+pub mod hebrew_mark {
     /// Checks if the given character is a HBR mark masora-circle.
     ///
     /// # Example
@@ -1020,7 +1079,9 @@ pub mod hebrew_marks {
         matches!(c, '\u{05C5}')
     }
 }
-pub mod hebrew_punctuations {
+
+/// Hebrew punctuation: maqaf, paseq, sof pasuq, nun hafukha, geresh, gershayim.
+pub mod hebrew_punctuation {
     /// Checks if the given character is a HBR punctuation maqaf.
     ///
     /// # Example
@@ -1100,57 +1161,63 @@ pub mod hebrew_punctuations {
         matches!(c, '\u{05F4}')
     }
 }
-pub mod hebrew_misc {
+
+/// Yiddish ligatures (U+05F0–U+05F2).
+pub mod hebrew_ligature {
+    /// Checks if the given character is a HBR ligature yiddish-double-vav.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_ligature_yiddish_double_vav;
+    ///
+    /// let ligature_yiddish = 'װ';
+    /// assert!(is_hbr_ligature_yiddish_double_vav(ligature_yiddish));
+    /// ```
+    pub fn is_hbr_ligature_yiddish_double_vav(c: char) -> bool {
+        // U+05F0
+        matches!(c, '\u{05F0}')
+    }
+    /// Checks if the given character is a HBR ligature yiddish-vav-yod.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_ligature_yiddish_vav_yod;
+    ///
+    /// let ligature_yiddish = 'ױ';
+    /// assert!(is_hbr_ligature_yiddish_vav_yod(ligature_yiddish));
+    /// ```
+    pub fn is_hbr_ligature_yiddish_vav_yod(c: char) -> bool {
+        // U+05F1
+        matches!(c, '\u{05F1}')
+    }
+    /// Checks if the given character is a HBR ligature yiddish-double-yod.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_ligature_yiddish_double_yod;
+    ///
+    /// let ligature_yiddish = 'ײ';
+    /// assert!(is_hbr_ligature_yiddish_double_yod(ligature_yiddish));
+    /// ```
+    pub fn is_hbr_ligature_yiddish_double_yod(c: char) -> bool {
+        // U+05F2
+        matches!(c, '\u{05F2}')
+    }
+}
+
+/// Yod triangle (U+05EF).
+pub mod hebrew_other {
     /// Checks if the given character is a HBR yod-triangle.
     ///
     /// # Example
     /// ```
     /// use hebrew_unicode_script::is_hbr_yod_triangle;
     ///
-    /// let ligature_yiddish = '\u{05EF}';
-    /// assert!(is_hbr_yod_triangle(ligature_yiddish));
+    /// let yod_tri = '\u{05EF}';
+    /// assert!(is_hbr_yod_triangle(yod_tri));
     /// ```
     pub fn is_hbr_yod_triangle(c: char) -> bool {
         // U+05EF
         matches!(c, '\u{05EF}')
-    }
-    /// Checks if the given character is a HBR ligature yiddisch-double-vav.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_ligature_yiddisch_double_vav;
-    ///
-    /// let ligature_yiddish = 'װ';
-    /// assert!(is_hbr_ligature_yiddisch_double_vav(ligature_yiddish));
-    /// ```
-    pub fn is_hbr_ligature_yiddisch_double_vav(c: char) -> bool {
-        // U+05F0
-        matches!(c, '\u{05F0}')
-    }
-    /// Checks if the given character is a HBR ligature yiddisch-vav-yod.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_ligature_yiddisch_vav_yod;
-    ///
-    /// let ligature_yiddish = 'ױ';
-    /// assert!(is_hbr_ligature_yiddisch_vav_yod(ligature_yiddish));
-    /// ```
-    pub fn is_hbr_ligature_yiddisch_vav_yod(c: char) -> bool {
-        // U+05F1
-        matches!(c, '\u{05F1}')
-    }
-    /// Checks if the given character is a HBR ligature yiddisch-double-yod.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_ligature_yiddisch_double_yod;
-    ///
-    /// let ligature_yiddish = 'ײ';
-    /// assert!(is_hbr_ligature_yiddisch_double_yod(ligature_yiddish));
-    /// ```
-    pub fn is_hbr_ligature_yiddisch_double_yod(c: char) -> bool {
-        // U+05F2
-        matches!(c, '\u{05F2}')
     }
 }

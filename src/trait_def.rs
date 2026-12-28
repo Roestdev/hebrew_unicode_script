@@ -1,10 +1,20 @@
-//use crate::collections_api::unicode_block_alphabetic_presentation_form::*;
-//use crate::collections_api::unicode_block_hebrew::*;
-//use crate::collections_api::unicode_script_hebrew::*;
-//use crate::*;
-/// A trait for identification and validation of Hebrew characters
-///
-/// For the implementation of the trait the functions descibed in de file 'collections_api.rs' are reused
+//! The [`HebrewUnicodeScript`] trait: the same predicates as methods on `char`.
+//!
+//! Importing the trait lets callers write `'א'.is_hbr_consonant()` instead of
+//! `is_hbr_consonant('א')`. It covers exactly the public free functions of
+//! `collections.rs`, plus the per-codepoint predicates of `unicode_block_hbr.rs`
+//! and `hebrew_presentation_forms.rs`; nothing is added that has no free
+//! function behind it.
+//!
+//! Implementors: `char` (see `trait_impl.rs`). Every method takes `&self` and
+//! returns `bool`, so the trait is object-safe if that is ever needed.
+//!
+//! Each doc example doubles as a compile-time check that the named codepoint
+//! really is in the class — the `doctest` feature is enabled in `lib.rs`, so
+//! `cargo test --doc` exercises them all.
+//!
+
+/// For the implementation of the trait, the functions descibed in the file 'collections_api.rs' are re-used.
 pub trait HebrewUnicodeScript {
     // source:: collections_api.rs
     // module:: Unicode Script Hebrew
@@ -41,15 +51,15 @@ pub trait HebrewUnicodeScript {
     /// assert!('ד'.is_script_hbr_consonant());
     /// ```
     fn is_script_hbr_consonant(&self) -> bool;
-    /// Checks if the given character is a 'ligature_yiddisch' type within the unicode script 'Hebrew'.
+    /// Checks if the given character is a 'ligature_yiddish' type within the unicode script 'Hebrew'.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB1F}'.is_script_hbr_ligature_yiddisch());
+    /// assert!('\u{FB1F}'.is_script_hbr_ligature_yiddish());
     /// ```
-    fn is_script_hbr_ligature_yiddisch(&self) -> bool;
-    /// Checks if the given character is a 'ligature_yiddisch' type within the unicode script 'Hebrew'.
+    fn is_script_hbr_ligature_yiddish(&self) -> bool;
+    /// Checks if the given character is a 'ligature_yiddish' type within the unicode script 'Hebrew'.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
@@ -161,62 +171,66 @@ pub trait HebrewUnicodeScript {
     // source:: collections_api.rs
     // module:: Unicode Block Alphabetic Presentation Form
 
-    /// Checks if the given character belongs to the unicode block 'Alphabetic Presentation Form'.
+    /// Checks if the given character belongs to a subset of the unicode block 'Alphabetic Presentation Form'.
+    ///
+    /// the Hebrew presentation forms inside
+    ///
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB4E}'.is_apf_block());
+    /// assert!('\u{FB4E}'.is_hebrew_presentation_form());
     /// ```
-    fn is_apf_block(&self) -> bool;
+    fn is_hebrew_presentation_form(&self) -> bool;
+
     /// Checks if the given character is an apf letter.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB20}'.is_apf_consonant());
+    /// assert!('\u{FB20}'.is_hpf_consonant());
     /// ```
-    fn is_apf_consonant(&self) -> bool;
+    fn is_hpf_consonant(&self) -> bool;
     /// Checks if the given character is an apf letter with a vowel
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB30}'.is_apf_consonant_with_vowel());
+    /// assert!('\u{FB30}'.is_hpf_consonant_with_vowel());
     /// ```
-    fn is_apf_consonant_with_vowel(&self) -> bool;
+    fn is_hpf_consonant_with_vowel(&self) -> bool;
     /// Checks if the given character is an apf point.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB1E}'.is_apf_point_reading_sign());
+    /// assert!('\u{FB1E}'.is_hpf_point_reading_sign());
     /// ```
-    fn is_apf_point_reading_sign(&self) -> bool;
+    fn is_hpf_point_reading_sign(&self) -> bool;
     /// Checks if the given character is a Yiddish ligature.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB4F}'.is_apf_ligature());
+    /// assert!('\u{FB4F}'.is_hpf_ligature());
     /// ```
-    fn is_apf_ligature(&self) -> bool;
+    fn is_hpf_ligature(&self) -> bool;
     /// Checks if the given character is an apf an alternative letter.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB20}'.is_apf_alternative());
+    /// assert!('\u{FB20}'.is_hpf_consonant_alternatives());
     /// ```
-    fn is_apf_alternative(&self) -> bool;
+    fn is_hpf_consonant_alternatives(&self) -> bool;
     /// Checks if the given character is an apf wide letter.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB21}'.is_apf_consonant_wide());
+    /// assert!('\u{FB21}'.is_hpf_consonant_wide());
     /// ```
-    fn is_apf_consonant_wide(&self) -> bool;
+    fn is_hpf_consonant_wide(&self) -> bool;
 
     ////////////////////////////////////////////////////////
     // source:: unicode_block_hbr.rs
@@ -627,6 +641,26 @@ pub trait HebrewUnicodeScript {
     /// ```
     fn is_hbr_point_qamats_qatan(&self) -> bool;
 
+    /// Checks if the given character is a HBR point sjeva na mudgash
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::HebrewUnicodeScript;
+    ///
+    /// assert!('\u{05C8}'.is_hbr_point_sheva_na_mudgash());
+    /// ```
+    fn is_hbr_point_sheva_na_mudgash(&self) -> bool;
+
+    /// Checks if the given character is a HBR point dages hazaq mudgash
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::HebrewUnicodeScript;
+    ///
+    /// assert!('\u{05C9}'.is_hbr_point_dagesh_hazaq_mudgash());
+    /// ```
+    fn is_hbr_point_dagesh_hazaq_mudgash(&self) -> bool;
+
     /// Checks if the given character is a HBR accent etnahta.
     /// # Example
     /// ```
@@ -987,30 +1021,30 @@ pub trait HebrewUnicodeScript {
     /// ```
     fn is_hbr_yod_triangle(&self) -> bool;
 
-    /// Checks if the given character is a HBR ligature yiddisch-double-vav.
+    /// Checks if the given character is a HBR ligature yiddish-double-vav.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('װ'.is_hbr_ligature_yiddisch_double_vav());
+    /// assert!('װ'.is_hbr_ligature_yiddish_double_vav());
     /// ```
-    fn is_hbr_ligature_yiddisch_double_vav(&self) -> bool;
-    /// Checks if the given character is a HBR ligature yiddisch-vav-yod.
+    fn is_hbr_ligature_yiddish_double_vav(&self) -> bool;
+    /// Checks if the given character is a HBR ligature yiddish-vav-yod.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ױ'.is_hbr_ligature_yiddisch_vav_yod());
+    /// assert!('ױ'.is_hbr_ligature_yiddish_vav_yod());
     /// ```
-    fn is_hbr_ligature_yiddisch_vav_yod(&self) -> bool;
-    /// Checks if the given character is a HBR ligature yiddisch-double-yod.
+    fn is_hbr_ligature_yiddish_vav_yod(&self) -> bool;
+    /// Checks if the given character is a HBR ligature yiddish-double-yod.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ײ'.is_hbr_ligature_yiddisch_double_yod());
+    /// assert!('ײ'.is_hbr_ligature_yiddish_double_yod());
     /// ```
-    fn is_hbr_ligature_yiddisch_double_yod(&self) -> bool;
+    fn is_hbr_ligature_yiddish_double_yod(&self) -> bool;
 
     // source:: unicode_block_apf.rs
 
@@ -1019,412 +1053,412 @@ pub trait HebrewUnicodeScript {
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬞ'.is_apf_point_judeo_spanish_varika());
+    /// assert!('ﬞ'.is_hpf_point_judeo_spanish_varika());
     /// ```
-    fn is_apf_point_judeo_spanish_varika(&self) -> bool;
+    fn is_hpf_point_judeo_spanish_varika(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: yod & hiriq.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('יִ'.is_apf_consonant_vowel_yod_hiriq());
+    /// assert!('יִ'.is_hpf_consonant_vowel_yod_hiriq());
     /// ```
-    fn is_apf_consonant_vowel_yod_hiriq(&self) -> bool;
+    fn is_hpf_consonant_vowel_yod_hiriq(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: shin & shin-dot.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('שׁ'.is_apf_consonant_vowel_shin_shindot());
+    /// assert!('שׁ'.is_hpf_consonant_vowel_shin_shin_dot());
     /// ```
-    fn is_apf_consonant_vowel_shin_shindot(&self) -> bool;
+    fn is_hpf_consonant_vowel_shin_shin_dot(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: shin & sin-dot.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('שׂ'.is_apf_consonant_vowel_shin_sindot());
+    /// assert!('שׂ'.is_hpf_consonant_vowel_shin_sin_dot());
     /// ```
-    fn is_apf_consonant_vowel_shin_sindot(&self) -> bool;
+    fn is_hpf_consonant_vowel_shin_sin_dot(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: shin & dagesh & shin-dot.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('שּׁ'.is_apf_consonant_vowel_shin_dagesh_shindot());
+    /// assert!('שּׁ'.is_hpf_consonant_vowel_shin_dagesh_shin_dot());
     /// ```
-    fn is_apf_consonant_vowel_shin_dagesh_shindot(&self) -> bool;
+    fn is_hpf_consonant_vowel_shin_dagesh_shin_dot(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: shin & dagesh & sin-dot.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('שּׂ'.is_apf_consonant_vowel_shin_dagesh_sindot());
+    /// assert!('שּׂ'.is_hpf_consonant_vowel_shin_dagesh_sin_dot());
     /// ```
-    fn is_apf_consonant_vowel_shin_dagesh_sindot(&self) -> bool;
+    fn is_hpf_consonant_vowel_shin_dagesh_sin_dot(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: alef & patah.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('אַ'.is_apf_consonant_vowel_alef_patah());
+    /// assert!('אַ'.is_hpf_consonant_vowel_alef_patah());
     /// ```
-    fn is_apf_consonant_vowel_alef_patah(&self) -> bool;
+    fn is_hpf_consonant_vowel_alef_patah(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: alef & qamats.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('אָ'.is_apf_consonant_vowel_alef_qamats());
+    /// assert!('אָ'.is_hpf_consonant_vowel_alef_qamats());
     /// ```
-    fn is_apf_consonant_vowel_alef_qamats(&self) -> bool;
+    fn is_hpf_consonant_vowel_alef_qamats(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: alef & mapiq.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('אּ'.is_apf_consonant_vowel_alef_mapiq());
+    /// assert!('אּ'.is_hpf_consonant_vowel_alef_mapiq());
     /// ```
-    fn is_apf_consonant_vowel_alef_mapiq(&self) -> bool;
+    fn is_hpf_consonant_vowel_alef_mapiq(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: bet & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('בּ'.is_apf_consonant_vowel_bet_dagesh());
+    /// assert!('בּ'.is_hpf_consonant_vowel_bet_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_bet_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_bet_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: gimmel & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('גּ'.is_apf_consonant_vowel_gimmel_dagesh());
+    /// assert!('גּ'.is_hpf_consonant_vowel_gimmel_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_gimmel_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_gimmel_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: dalet & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('דּ'.is_apf_consonant_vowel_dalet_dagesh());
+    /// assert!('דּ'.is_hpf_consonant_vowel_dalet_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_dalet_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_dalet_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: he & mapiq.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('הּ'.is_apf_consonant_vowel_he_mapiq());
+    /// assert!('הּ'.is_hpf_consonant_vowel_he_mapiq());
     /// ```
-    fn is_apf_consonant_vowel_he_mapiq(&self) -> bool;
+    fn is_hpf_consonant_vowel_he_mapiq(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: vav & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('וּ'.is_apf_consonant_vowel_vav_dagesh());
+    /// assert!('וּ'.is_hpf_consonant_vowel_vav_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_vav_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_vav_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: zayin & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('זּ'.is_apf_consonant_vowel_zayin_dagesh());
+    /// assert!('זּ'.is_hpf_consonant_vowel_zayin_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_zayin_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_zayin_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: tet & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('טּ'.is_apf_consonant_vowel_tet_dagesh());
+    /// assert!('טּ'.is_hpf_consonant_vowel_tet_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_tet_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_tet_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: yod & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('יּ'.is_apf_consonant_vowel_yod_dagesh());
+    /// assert!('יּ'.is_hpf_consonant_vowel_yod_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_yod_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_yod_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: final-kaf & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ךּ'.is_apf_consonant_vowel_final_kaf_dagesh());
+    /// assert!('ךּ'.is_hpf_consonant_vowel_final_kaf_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_final_kaf_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_final_kaf_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: kaf & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('כּ'.is_apf_consonant_vowel_kaf_dagesh());
+    /// assert!('כּ'.is_hpf_consonant_vowel_kaf_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_kaf_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_kaf_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: lamed & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('לּ'.is_apf_consonant_vowel_lamed_dagesh());
+    /// assert!('לּ'.is_hpf_consonant_vowel_lamed_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_lamed_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_lamed_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: mem & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('מּ'.is_apf_consonant_vowel_mem_dagesh());
+    /// assert!('מּ'.is_hpf_consonant_vowel_mem_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_mem_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_mem_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: nun & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('נּ'.is_apf_consonant_vowel_nun_dagesh());
+    /// assert!('נּ'.is_hpf_consonant_vowel_nun_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_nun_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_nun_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: samekh & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('סּ'.is_apf_consonant_vowel_samekh_dagesh());
+    /// assert!('סּ'.is_hpf_consonant_vowel_samekh_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_samekh_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_samekh_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: final-pe & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ףּ'.is_apf_consonant_vowel_final_pe_dagesh());
+    /// assert!('ףּ'.is_hpf_consonant_vowel_final_pe_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_final_pe_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_final_pe_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: pe & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('פּ'.is_apf_consonant_vowel_pe_dagesh());
+    /// assert!('פּ'.is_hpf_consonant_vowel_pe_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_pe_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_pe_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: tsadi & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('צּ'.is_apf_consonant_vowel_tsadi_dagesh());
+    /// assert!('צּ'.is_hpf_consonant_vowel_tsadi_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_tsadi_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_tsadi_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: qof & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('קּ'.is_apf_consonant_vowel_qof_dagesh());
+    /// assert!('קּ'.is_hpf_consonant_vowel_qof_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_qof_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_qof_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: resh & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('רּ'.is_apf_consonant_vowel_resh_dagesh());
+    /// assert!('רּ'.is_hpf_consonant_vowel_resh_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_resh_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_resh_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: shin & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('שּ'.is_apf_consonant_vowel_shin_dagesh());
+    /// assert!('שּ'.is_hpf_consonant_vowel_shin_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_shin_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_shin_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: tav & dagesh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('תּ'.is_apf_consonant_vowel_tav_dagesh());
+    /// assert!('תּ'.is_hpf_consonant_vowel_tav_dagesh());
     /// ```
-    fn is_apf_consonant_vowel_tav_dagesh(&self) -> bool;
+    fn is_hpf_consonant_vowel_tav_dagesh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: vav & holam.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('וֹ'.is_apf_consonant_vowel_vav_holam());
+    /// assert!('וֹ'.is_hpf_consonant_vowel_vav_holam());
     /// ```
-    fn is_apf_consonant_vowel_vav_holam(&self) -> bool;
+    fn is_hpf_consonant_vowel_vav_holam(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: bet & rafe.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('בֿ'.is_apf_consonant_vowel_bet_rafe());
+    /// assert!('בֿ'.is_hpf_consonant_vowel_bet_rafe());
     /// ```
-    fn is_apf_consonant_vowel_bet_rafe(&self) -> bool;
+    fn is_hpf_consonant_vowel_bet_rafe(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: kaf & rafe.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('כֿ'.is_apf_consonant_vowel_kaf_rafe());
+    /// assert!('כֿ'.is_hpf_consonant_vowel_kaf_rafe());
     /// ```
-    fn is_apf_consonant_vowel_kaf_rafe(&self) -> bool;
+    fn is_hpf_consonant_vowel_kaf_rafe(&self) -> bool;
 
     /// Checks if the given character is an APF consonant with vowel: pe & rafe.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('פֿ'.is_apf_consonant_vowel_pe_rafe());
+    /// assert!('פֿ'.is_hpf_consonant_vowel_pe_rafe());
     /// ```
-    fn is_apf_consonant_vowel_pe_rafe(&self) -> bool;
+    fn is_hpf_consonant_vowel_pe_rafe(&self) -> bool;
 
     /// Checks if the given character is an APF letter alternative-ayin.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬠ'.is_apf_consonant_alternative_ayin());
+    /// assert!('ﬠ'.is_hpf_consonant_alternative_ayin());
     /// ```
-    fn is_apf_consonant_alternative_ayin(&self) -> bool;
+    fn is_hpf_consonant_alternative_ayin(&self) -> bool;
 
     /// Checks if the given character is an APF letter alternative-plus-sign.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('﬩'.is_apf_letter_alternative_plus_sign());
+    /// assert!('﬩'.is_hpf_letter_alternative_plus_sign());
     /// ```
-    fn is_apf_letter_alternative_plus_sign(&self) -> bool;
+    fn is_hpf_letter_alternative_plus_sign(&self) -> bool;
 
     /// Checks if the given character is an APF consonant wide-alef.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬡ'.is_apf_consonant_wide_alef());
+    /// assert!('ﬡ'.is_hpf_consonant_wide_alef());
     /// ```
-    fn is_apf_consonant_wide_alef(&self) -> bool;
+    fn is_hpf_consonant_wide_alef(&self) -> bool;
 
     /// Checks if the given character is an APF consonant wide-dalet.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬢ'.is_apf_consonant_wide_dalet());
+    /// assert!('ﬢ'.is_hpf_consonant_wide_dalet());
     /// ```
-    fn is_apf_consonant_wide_dalet(&self) -> bool;
+    fn is_hpf_consonant_wide_dalet(&self) -> bool;
 
     /// Checks if the given character is an APF consonant wide-he.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬣ'.is_apf_consonant_wide_he());
+    /// assert!('ﬣ'.is_hpf_consonant_wide_he());
     /// ```
-    fn is_apf_consonant_wide_he(&self) -> bool;
+    fn is_hpf_consonant_wide_he(&self) -> bool;
 
     /// Checks if the given character is an APF consonant wide-kaf.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬤ'.is_apf_consonant_wide_kaf());
+    /// assert!('ﬤ'.is_hpf_consonant_wide_kaf());
     /// ```
-    fn is_apf_consonant_wide_kaf(&self) -> bool;
+    fn is_hpf_consonant_wide_kaf(&self) -> bool;
 
     /// Checks if the given character is an APF consonant wide-lamed.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬥ'.is_apf_consonant_wide_lamed());
+    /// assert!('ﬥ'.is_hpf_consonant_wide_lamed());
     /// ```
-    fn is_apf_consonant_wide_lamed(&self) -> bool;
+    fn is_hpf_consonant_wide_lamed(&self) -> bool;
 
     /// Checks if the given character is an APF consonant wide-final-mem.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬦ'.is_apf_consonant_wide_final_mem());
+    /// assert!('ﬦ'.is_hpf_consonant_wide_final_mem());
     /// ```
-    fn is_apf_consonant_wide_final_mem(&self) -> bool;
+    fn is_hpf_consonant_wide_final_mem(&self) -> bool;
 
     /// Checks if the given character is an APF consonant wide-resh.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬧ'.is_apf_consonant_wide_resh());
+    /// assert!('ﬧ'.is_hpf_consonant_wide_resh());
     /// ```
-    fn is_apf_consonant_wide_resh(&self) -> bool;
+    fn is_hpf_consonant_wide_resh(&self) -> bool;
 
     /// Checks if the given character is an APF consonant wide-tav.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﬨ'.is_apf_consonant_wide_tav());
+    /// assert!('ﬨ'.is_hpf_consonant_wide_tav());
     /// ```
-    fn is_apf_consonant_wide_tav(&self) -> bool;
+    fn is_hpf_consonant_wide_tav(&self) -> bool;
 
-    /// Checks if the given character is an APF ligature yiddisch-yod-yod-patah.
+    /// Checks if the given character is an APF ligature yiddish-yod-yod-patah.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ײַ'.is_apf_ligature_yiddisch_yod_yod_patah());
+    /// assert!('ײַ'.is_hpf_ligature_yiddish_yod_yod_patah());
     /// ```
-    fn is_apf_ligature_yiddisch_yod_yod_patah(&self) -> bool;
+    fn is_hpf_ligature_yiddish_yod_yod_patah(&self) -> bool;
 
     /// Checks if the given character is an APF ligature alef-lamed.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('ﭏ'.is_apf_ligature_alef_lamed());
+    /// assert!('ﭏ'.is_hpf_ligature_alef_lamed());
     /// ```
-    fn is_apf_ligature_alef_lamed(&self) -> bool;
+    fn is_hpf_ligature_alef_lamed(&self) -> bool;
 }
