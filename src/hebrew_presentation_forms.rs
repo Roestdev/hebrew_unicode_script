@@ -4,22 +4,25 @@
 //!
 //! Unicode Version 18.0
 //!
-//! Submodules:
-//!  [`hpf_consonant_with_vowel`] (U+FB1D, U+FB2A–U+FB4E combos),
-//!  [`hpf_consonant_wide`] (U+FB21–U+FB28),
-//!  [`hpf_consonant_alternatives`] (U+FB20, U+FB29),
-//!  [`hpf_ligature`] (U+FB1F, U+FB4F) and
-//!  [`hpf_point`] (U+FB1E).
+//! Hebrew Presentation Forms split by role:
+//!
+//! | Submodule                    | Codepoints |
+//! |------------------------------|------------|
+//! |[`hpf_consonant_with_vowel`]  |(U+FB1D, U+FB2A .. U+FB4E combos)|
+//! |[`hpf_consonant_wide`]        |(U+FB21 .. U+FB28)|
+//! |[`hpf_consonant_alternative`] |(U+FB20, U+FB29)|
+//! |[`hpf_ligature`]              |(U+FB1F, U+FB4F)|
+//! |[`hpf_point`]                 |(U+FB1E)|
 //!
 //! Each predicate checks a single scalar value.
 //!
 //! **Note!**
-//! The following codepoints are unassigned:
+//! The following codepoints are **unassigned**:
 //! U+FB37, FB3D, FB3F, FB42, FB45
 
 /// contains all consonants that are indicated as **wide**
 pub mod hpf_consonant_wide {
-    /// Checks if the given character is an APF consonant: wide alef.
+    /// Checks if the given character is an HPF consonant: wide alef.
     ///
     /// # Example
     /// ```
@@ -32,7 +35,7 @@ pub mod hpf_consonant_wide {
         // U+FB21
         matches!(c, '\u{FB21}')
     }
-    /// Checks if the given character is an APF consonant: wide dalet.
+    /// Checks if the given character is an HPF consonant: wide dalet.
     ///
     /// # Example
     /// ```
@@ -45,7 +48,7 @@ pub mod hpf_consonant_wide {
         // U+FB22
         matches!(c, '\u{FB22}')
     }
-    /// Checks if the given character is an APF consonant: wide he.
+    /// Checks if the given character is an HPF consonant: wide he.
     ///
     /// # Example
     /// ```
@@ -58,7 +61,7 @@ pub mod hpf_consonant_wide {
         // U+FB23
         matches!(c, '\u{FB23}')
     }
-    /// Checks if the given character is an APF consonant: wide kaf.
+    /// Checks if the given character is an HPF consonant: wide kaf.
     ///
     /// # Example
     /// ```
@@ -71,7 +74,7 @@ pub mod hpf_consonant_wide {
         // U+FB24
         matches!(c, '\u{FB24}')
     }
-    /// Checks if the given character is an APF consonant: wide lamed.
+    /// Checks if the given character is an HPF consonant: wide lamed.
     ///
     /// # Example
     /// ```
@@ -84,7 +87,7 @@ pub mod hpf_consonant_wide {
         // U+FB25
         matches!(c, '\u{FB25}')
     }
-    /// Checks if the given character is an APF consonant wide: final-mem.
+    /// Checks if the given character is an HPF consonant wide: final-mem.
     ///
     /// # Example
     /// ```
@@ -97,7 +100,7 @@ pub mod hpf_consonant_wide {
         // U+FB26
         matches!(c, '\u{FB26}')
     }
-    /// Checks if the given character is an APF consonant: wide resh.
+    /// Checks if the given character is an HPF consonant: wide resh.
     ///
     /// # Example
     /// ```
@@ -110,7 +113,7 @@ pub mod hpf_consonant_wide {
         // U+FB27
         matches!(c, '\u{FB27}')
     }
-    /// Checks if the given character is an APF consonant: wide tav.
+    /// Checks if the given character is an HPF consonant: wide tav.
     ///
     /// # Example
     /// ```
@@ -127,7 +130,7 @@ pub mod hpf_consonant_wide {
 
 /// contains all consonants that are includes a **vowel**
 pub mod hpf_consonant_with_vowel {
-    /// Checks if the character is an APF consonant with vowel: yod & hiriq.
+    /// Checks if the character is an HPF consonant with vowel: yod & hiriq.
     ///
     /// # Example
     /// ```
@@ -140,7 +143,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB1D
         matches!(c, '\u{FB1D}')
     }
-    /// Checks if the character is an APF consonant with vowel: shin & shin dot.
+    /// Checks if the character is an HPF consonant with vowel: shin & shin dot.
     ///
     /// # Example
     /// ```
@@ -153,7 +156,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB2A
         matches!(c, '\u{FB2A}')
     }
-    /// Checks if the character is an APF consonant with vowel: shin & sin dot.
+    /// Checks if the character is an HPF consonant with vowel: shin & sin dot.
     ///
     /// # Example
     /// ```
@@ -166,7 +169,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB2B
         matches!(c, '\u{FB2B}')
     }
-    /// Checks if the character is an APF consonant with vowel: shin & dagesh & shin dot.
+    /// Checks if the character is an HPF consonant with vowel: shin & dagesh & shin dot.
     ///
     /// # Example
     /// ```
@@ -179,7 +182,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB2C
         matches!(c, '\u{FB2C}')
     }
-    /// Checks if the character is an APF consonant with vowel: shin & dagesh & sin dot.
+    /// Checks if the character is an HPF consonant with vowel: shin & dagesh & sin dot.
     ///
     /// # Example
     /// ```
@@ -192,7 +195,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB2D
         matches!(c, '\u{FB2D}')
     }
-    /// Checks if the given character is an APF consonant with vowel: alef & patah.
+    /// Checks if the given character is an HPF consonant with vowel: alef & patah.
     ///
     /// # Example
     /// ```
@@ -205,7 +208,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB2E
         matches!(c, '\u{FB2E}')
     }
-    /// Checks if the given character is an APF consonant with vowel: alef & qamats.
+    /// Checks if the given character is an HPF consonant with vowel: alef & qamats.
     ///
     /// # Example
     /// ```
@@ -218,7 +221,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB2F
         matches!(c, '\u{FB2F}')
     }
-    /// Checks if the given character is an APF consonant with vowel: alef & mapiq.
+    /// Checks if the given character is an HPF consonant with vowel: alef & mapiq.
     ///
     /// # Example
     /// ```
@@ -231,7 +234,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB30
         matches!(c, '\u{FB30}')
     }
-    /// Checks if the given character is an APF consonant with vowel: bet & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: bet & dagesh.
     ///
     /// # Example
     /// ```
@@ -244,7 +247,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB31
         matches!(c, '\u{FB31}')
     }
-    /// Checks if the given character is an APF consonant with vowel: gimel & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: gimel & dagesh.
     ///
     /// # Example
     /// ```
@@ -257,7 +260,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB32
         matches!(c, '\u{FB32}')
     }
-    /// Checks if the given character is an APF consonant with vowel: dalet & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: dalet & dagesh.
     ///
     /// # Example
     /// ```
@@ -270,7 +273,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB33
         matches!(c, '\u{FB33}')
     }
-    /// Checks if the given character is an APF consonant with vowel: he & mapiq.
+    /// Checks if the given character is an HPF consonant with vowel: he & mapiq.
     ///
     /// # Example
     /// ```
@@ -283,7 +286,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB34
         matches!(c, '\u{FB34}')
     }
-    /// Checks if the given character is an APF consonant with vowel: vav & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: vav & dagesh.
     ///
     /// # Example
     /// ```
@@ -296,7 +299,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB35
         matches!(c, '\u{FB35}')
     }
-    /// Checks if the given character is an APF consonant with vowel: zayin & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: zayin & dagesh.
     ///
     /// # Example
     /// ```
@@ -309,7 +312,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB36
         matches!(c, '\u{FB36}')
     }
-    /// Checks if the given character is an APF consonant with vowel: tet & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: tet & dagesh.
     ///
     /// # Example
     /// ```
@@ -322,7 +325,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB38
         matches!(c, '\u{FB38}')
     }
-    /// Checks if the given character is an APF consonant with vowel: yod & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: yod & dagesh.
     ///
     /// # Example
     /// ```
@@ -335,7 +338,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB39
         matches!(c, '\u{FB39}')
     }
-    /// Checks if the given character is an APF consonant with vowel: final-kaf & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: final-kaf & dagesh.
     ///
     /// # Example
     /// ```
@@ -348,7 +351,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB3A
         matches!(c, '\u{FB3A}')
     }
-    /// Checks if the given character is an APF consonant with vowel: kaf & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: kaf & dagesh.
     ///
     /// # Example
     /// ```
@@ -361,7 +364,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB3B
         matches!(c, '\u{FB3B}')
     }
-    /// Checks if the given character is an APF consonant with vowel: lamed & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: lamed & dagesh.
     ///
     /// # Example
     /// ```
@@ -375,7 +378,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB3C
         matches!(c, '\u{FB3C}')
     }
-    /// Checks if the given character is an APF consonant with vowel: mem & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: mem & dagesh.
     ///
     /// # Example
     /// ```
@@ -388,7 +391,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB3E
         matches!(c, '\u{FB3E}')
     }
-    /// Checks if the given character is an APF consonant with vowel: nun & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: nun & dagesh.
     ///
     /// # Example
     /// ```
@@ -401,7 +404,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB40
         matches!(c, '\u{FB40}')
     }
-    /// Checks if the given character is an APF consonant with vowel: samekh & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: samekh & dagesh.
     ///
     /// # Example
     /// ```
@@ -414,7 +417,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB41
         matches!(c, '\u{FB41}')
     }
-    /// Checks if the given character is an APF consonant with vowel: final-pe & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: final-pe & dagesh.
     ///
     /// # Example
     /// ```
@@ -427,7 +430,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB43
         matches!(c, '\u{FB43}')
     }
-    /// Checks if the given character is an APF consonant with vowel: pe & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: pe & dagesh.
     ///
     /// # Example
     /// ```
@@ -440,7 +443,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB44
         matches!(c, '\u{FB44}')
     }
-    /// Checks if the given character is an APF consonant with vowel: tsadi & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: tsadi & dagesh.
     ///
     /// # Example
     /// ```
@@ -453,7 +456,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB46
         matches!(c, '\u{FB46}')
     }
-    /// Checks if the given character is an APF consonant with vowel: qof & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: qof & dagesh.
     ///
     /// # Example
     /// ```
@@ -466,7 +469,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB47
         matches!(c, '\u{FB47}')
     }
-    /// Checks if the given character is an APF consonant with vowel: resh & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: resh & dagesh.
     ///
     /// # Example
     /// ```
@@ -479,7 +482,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB48
         matches!(c, '\u{FB48}')
     }
-    /// Checks if the given character is an APF consonant with vowel: shin & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: shin & dagesh.
     ///
     /// # Example
     /// ```
@@ -492,7 +495,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB49
         matches!(c, '\u{FB49}')
     }
-    /// Checks if the given character is an APF consonant with vowel: tav & dagesh.
+    /// Checks if the given character is an HPF consonant with vowel: tav & dagesh.
     ///
     /// # Example
     /// ```
@@ -505,7 +508,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB4A
         matches!(c, '\u{FB4A}')
     }
-    /// Checks if the given character is an APF consonant with vowel: vav & holam.
+    /// Checks if the given character is an HPF consonant with vowel: vav & holam.
     ///
     /// # Example
     /// ```
@@ -518,7 +521,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB4B
         matches!(c, '\u{FB4B}')
     }
-    /// Checks if the given character is an APF consonant with vowel: bet & rafe.
+    /// Checks if the given character is an HPF consonant with vowel: bet & rafe.
     ///
     /// # Example
     /// ```
@@ -531,7 +534,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB4C
         matches!(c, '\u{FB4C}')
     }
-    /// Checks if the given character is an APF consonant with vowel: kaf & rafe.
+    /// Checks if the given character is an HPF consonant with vowel: kaf & rafe.
     ///
     /// # Example
     /// ```
@@ -544,7 +547,7 @@ pub mod hpf_consonant_with_vowel {
         // U+FB4D
         matches!(c, '\u{FB4D}')
     }
-    /// Checks if the given character is an APF consonant with vowel: pe & rafe.
+    /// Checks if the given character is an HPF consonant with vowel: pe & rafe.
     ///
     /// # Example
     /// ```
@@ -561,7 +564,7 @@ pub mod hpf_consonant_with_vowel {
 
 /// contains all consonants that are indicated as **alternative**
 pub mod hpf_consonant_alternative {
-    /// Checks if the given character is an APF consonant: alternative ayin.
+    /// Checks if the given character is an HPF consonant: alternative ayin.
     ///
     /// # Example
     /// ```
@@ -574,7 +577,7 @@ pub mod hpf_consonant_alternative {
         // U+FB20
         matches!(c, '\u{FB20}')
     }
-    /// Checks if the given character is an APF letter: alternative plus sign.
+    /// Checks if the given character is an HPF letter: alternative plus sign.
     ///
     /// # Example
     /// ```
@@ -591,7 +594,7 @@ pub mod hpf_consonant_alternative {
 
 /// contains all consonants that are indicated as **ligature**
 pub mod hpf_ligature {
-    /// Checks if the given character is an APF ligature: yiddish yod-yod-patah.
+    /// Checks if the given character is an HPF ligature: yiddish yod-yod-patah.
     ///
     /// # Example
     /// ```
@@ -604,7 +607,7 @@ pub mod hpf_ligature {
         // U+FB1F
         matches!(c, '\u{FB1F}')
     }
-    /// Checks if the given character is an APF ligature: alef-lamed.
+    /// Checks if the given character is an HPF ligature: alef-lamed.
     ///
     /// # Example
     /// ```
@@ -621,7 +624,7 @@ pub mod hpf_ligature {
 
 /// contains all consonants that are indicated as **point**
 pub mod hpf_point {
-    /// Checks if the given character is an APF point: judeo-spanish_varika.
+    /// Checks if the given character is an HPF point: judeo-spanish_varika.
     ///
     /// # Example
     /// ```
@@ -648,52 +651,208 @@ mod tests {
     /// its doc example asserts and a short Unicode name. Kept in codepoint
     /// order so the coverage test below is easy to read.
     const ALL: &[(char, fn(char) -> bool, &str)] = &[
-        ('\u{FB1D}', is_hpf_consonant_vowel_yod_hiriq,            "U+FB1D yod + hiriq"),
-        ('\u{FB1E}', is_hpf_point_judeo_spanish_varika,           "U+FB1E judeo-spanish varika"),
-        ('\u{FB1F}', is_hpf_ligature_yiddish_yod_yod_patah,       "U+FB1F yiddish yod-yod-patah"),
-        ('\u{FB20}', is_hpf_consonant_alternative_ayin,           "U+FB20 alternative ayin"),
-        ('\u{FB21}', is_hpf_consonant_wide_alef,                  "U+FB21 wide alef"),
-        ('\u{FB22}', is_hpf_consonant_wide_dalet,                 "U+FB22 wide dalet"),
-        ('\u{FB23}', is_hpf_consonant_wide_he,                    "U+FB23 wide he"),
-        ('\u{FB24}', is_hpf_consonant_wide_kaf,                   "U+FB24 wide kaf"),
-        ('\u{FB25}', is_hpf_consonant_wide_lamed,                 "U+FB25 wide lamed"),
-        ('\u{FB26}', is_hpf_consonant_wide_final_mem,             "U+FB26 wide final mem"),
-        ('\u{FB27}', is_hpf_consonant_wide_resh,                  "U+FB27 wide resh"),
-        ('\u{FB28}', is_hpf_consonant_wide_tav,                   "U+FB28 wide tav"),
-        ('\u{FB29}', is_hpf_letter_alternative_plus_sign,         "U+FB29 alternative plus sign"),
-        ('\u{FB2A}', is_hpf_consonant_vowel_shin_shin_dot,        "U+FB2A shin + shin dot"),
-        ('\u{FB2B}', is_hpf_consonant_vowel_shin_sin_dot,         "U+FB2B shin + sin dot"),
-        ('\u{FB2C}', is_hpf_consonant_vowel_shin_dagesh_shin_dot, "U+FB2C shin + dagesh + shin dot"),
-        ('\u{FB2D}', is_hpf_consonant_vowel_shin_dagesh_sin_dot,  "U+FB2D shin + dagesh + sin dot"),
-        ('\u{FB2E}', is_hpf_consonant_vowel_alef_patah,           "U+FB2E alef + patah"),
-        ('\u{FB2F}', is_hpf_consonant_vowel_alef_qamats,          "U+FB2F alef + qamats"),
-        ('\u{FB30}', is_hpf_consonant_vowel_alef_mapiq,           "U+FB30 alef + mapiq"),
-        ('\u{FB31}', is_hpf_consonant_vowel_bet_dagesh,           "U+FB31 bet + dagesh"),
-        ('\u{FB32}', is_hpf_consonant_vowel_gimmel_dagesh,        "U+FB32 gimel + dagesh"),
-        ('\u{FB33}', is_hpf_consonant_vowel_dalet_dagesh,         "U+FB33 dalet + dagesh"),
-        ('\u{FB34}', is_hpf_consonant_vowel_he_mapiq,             "U+FB34 he + mapiq"),
-        ('\u{FB35}', is_hpf_consonant_vowel_vav_dagesh,           "U+FB35 vav + dagesh"),
-        ('\u{FB36}', is_hpf_consonant_vowel_zayin_dagesh,         "U+FB36 zayin + dagesh"),
-        ('\u{FB38}', is_hpf_consonant_vowel_tet_dagesh,           "U+FB38 tet + dagesh"),
-        ('\u{FB39}', is_hpf_consonant_vowel_yod_dagesh,           "U+FB39 yod + dagesh"),
-        ('\u{FB3A}', is_hpf_consonant_vowel_final_kaf_dagesh,     "U+FB3A final kaf + dagesh"),
-        ('\u{FB3B}', is_hpf_consonant_vowel_kaf_dagesh,           "U+FB3B kaf + dagesh"),
-        ('\u{FB3C}', is_hpf_consonant_vowel_lamed_dagesh,         "U+FB3C lamed + dagesh"),
-        ('\u{FB3E}', is_hpf_consonant_vowel_mem_dagesh,           "U+FB3E mem + dagesh"),
-        ('\u{FB40}', is_hpf_consonant_vowel_nun_dagesh,           "U+FB40 nun + dagesh"),
-        ('\u{FB41}', is_hpf_consonant_vowel_samekh_dagesh,        "U+FB41 samekh + dagesh"),
-        ('\u{FB43}', is_hpf_consonant_vowel_final_pe_dagesh,      "U+FB43 final pe + dagesh"),
-        ('\u{FB44}', is_hpf_consonant_vowel_pe_dagesh,            "U+FB44 pe + dagesh"),
-        ('\u{FB46}', is_hpf_consonant_vowel_tsadi_dagesh,         "U+FB46 tsadi + dagesh"),
-        ('\u{FB47}', is_hpf_consonant_vowel_qof_dagesh,           "U+FB47 qof + dagesh"),
-        ('\u{FB48}', is_hpf_consonant_vowel_resh_dagesh,          "U+FB48 resh + dagesh"),
-        ('\u{FB49}', is_hpf_consonant_vowel_shin_dagesh,          "U+FB49 shin + dagesh"),
-        ('\u{FB4A}', is_hpf_consonant_vowel_tav_dagesh,           "U+FB4A tav + dagesh"),
-        ('\u{FB4B}', is_hpf_consonant_vowel_vav_holam,            "U+FB4B vav + holam"),
-        ('\u{FB4C}', is_hpf_consonant_vowel_bet_rafe,             "U+FB4C bet + rafe"),
-        ('\u{FB4D}', is_hpf_consonant_vowel_kaf_rafe,             "U+FB4D kaf + rafe"),
-        ('\u{FB4E}', is_hpf_consonant_vowel_pe_rafe,              "U+FB4E pe + rafe"),
-        ('\u{FB4F}', is_hpf_ligature_alef_lamed,                  "U+FB4F alef-lamed ligature"),
+        (
+            '\u{FB1D}',
+            is_hpf_consonant_vowel_yod_hiriq,
+            "U+FB1D yod + hiriq",
+        ),
+        (
+            '\u{FB1E}',
+            is_hpf_point_judeo_spanish_varika,
+            "U+FB1E judeo-spanish varika",
+        ),
+        (
+            '\u{FB1F}',
+            is_hpf_ligature_yiddish_yod_yod_patah,
+            "U+FB1F yiddish yod-yod-patah",
+        ),
+        (
+            '\u{FB20}',
+            is_hpf_consonant_alternative_ayin,
+            "U+FB20 alternative ayin",
+        ),
+        ('\u{FB21}', is_hpf_consonant_wide_alef, "U+FB21 wide alef"),
+        ('\u{FB22}', is_hpf_consonant_wide_dalet, "U+FB22 wide dalet"),
+        ('\u{FB23}', is_hpf_consonant_wide_he, "U+FB23 wide he"),
+        ('\u{FB24}', is_hpf_consonant_wide_kaf, "U+FB24 wide kaf"),
+        ('\u{FB25}', is_hpf_consonant_wide_lamed, "U+FB25 wide lamed"),
+        (
+            '\u{FB26}',
+            is_hpf_consonant_wide_final_mem,
+            "U+FB26 wide final mem",
+        ),
+        ('\u{FB27}', is_hpf_consonant_wide_resh, "U+FB27 wide resh"),
+        ('\u{FB28}', is_hpf_consonant_wide_tav, "U+FB28 wide tav"),
+        (
+            '\u{FB29}',
+            is_hpf_letter_alternative_plus_sign,
+            "U+FB29 alternative plus sign",
+        ),
+        (
+            '\u{FB2A}',
+            is_hpf_consonant_vowel_shin_shin_dot,
+            "U+FB2A shin + shin dot",
+        ),
+        (
+            '\u{FB2B}',
+            is_hpf_consonant_vowel_shin_sin_dot,
+            "U+FB2B shin + sin dot",
+        ),
+        (
+            '\u{FB2C}',
+            is_hpf_consonant_vowel_shin_dagesh_shin_dot,
+            "U+FB2C shin + dagesh + shin dot",
+        ),
+        (
+            '\u{FB2D}',
+            is_hpf_consonant_vowel_shin_dagesh_sin_dot,
+            "U+FB2D shin + dagesh + sin dot",
+        ),
+        (
+            '\u{FB2E}',
+            is_hpf_consonant_vowel_alef_patah,
+            "U+FB2E alef + patah",
+        ),
+        (
+            '\u{FB2F}',
+            is_hpf_consonant_vowel_alef_qamats,
+            "U+FB2F alef + qamats",
+        ),
+        (
+            '\u{FB30}',
+            is_hpf_consonant_vowel_alef_mapiq,
+            "U+FB30 alef + mapiq",
+        ),
+        (
+            '\u{FB31}',
+            is_hpf_consonant_vowel_bet_dagesh,
+            "U+FB31 bet + dagesh",
+        ),
+        (
+            '\u{FB32}',
+            is_hpf_consonant_vowel_gimmel_dagesh,
+            "U+FB32 gimel + dagesh",
+        ),
+        (
+            '\u{FB33}',
+            is_hpf_consonant_vowel_dalet_dagesh,
+            "U+FB33 dalet + dagesh",
+        ),
+        (
+            '\u{FB34}',
+            is_hpf_consonant_vowel_he_mapiq,
+            "U+FB34 he + mapiq",
+        ),
+        (
+            '\u{FB35}',
+            is_hpf_consonant_vowel_vav_dagesh,
+            "U+FB35 vav + dagesh",
+        ),
+        (
+            '\u{FB36}',
+            is_hpf_consonant_vowel_zayin_dagesh,
+            "U+FB36 zayin + dagesh",
+        ),
+        (
+            '\u{FB38}',
+            is_hpf_consonant_vowel_tet_dagesh,
+            "U+FB38 tet + dagesh",
+        ),
+        (
+            '\u{FB39}',
+            is_hpf_consonant_vowel_yod_dagesh,
+            "U+FB39 yod + dagesh",
+        ),
+        (
+            '\u{FB3A}',
+            is_hpf_consonant_vowel_final_kaf_dagesh,
+            "U+FB3A final kaf + dagesh",
+        ),
+        (
+            '\u{FB3B}',
+            is_hpf_consonant_vowel_kaf_dagesh,
+            "U+FB3B kaf + dagesh",
+        ),
+        (
+            '\u{FB3C}',
+            is_hpf_consonant_vowel_lamed_dagesh,
+            "U+FB3C lamed + dagesh",
+        ),
+        (
+            '\u{FB3E}',
+            is_hpf_consonant_vowel_mem_dagesh,
+            "U+FB3E mem + dagesh",
+        ),
+        (
+            '\u{FB40}',
+            is_hpf_consonant_vowel_nun_dagesh,
+            "U+FB40 nun + dagesh",
+        ),
+        (
+            '\u{FB41}',
+            is_hpf_consonant_vowel_samekh_dagesh,
+            "U+FB41 samekh + dagesh",
+        ),
+        (
+            '\u{FB43}',
+            is_hpf_consonant_vowel_final_pe_dagesh,
+            "U+FB43 final pe + dagesh",
+        ),
+        (
+            '\u{FB44}',
+            is_hpf_consonant_vowel_pe_dagesh,
+            "U+FB44 pe + dagesh",
+        ),
+        (
+            '\u{FB46}',
+            is_hpf_consonant_vowel_tsadi_dagesh,
+            "U+FB46 tsadi + dagesh",
+        ),
+        (
+            '\u{FB47}',
+            is_hpf_consonant_vowel_qof_dagesh,
+            "U+FB47 qof + dagesh",
+        ),
+        (
+            '\u{FB48}',
+            is_hpf_consonant_vowel_resh_dagesh,
+            "U+FB48 resh + dagesh",
+        ),
+        (
+            '\u{FB49}',
+            is_hpf_consonant_vowel_shin_dagesh,
+            "U+FB49 shin + dagesh",
+        ),
+        (
+            '\u{FB4A}',
+            is_hpf_consonant_vowel_tav_dagesh,
+            "U+FB4A tav + dagesh",
+        ),
+        (
+            '\u{FB4B}',
+            is_hpf_consonant_vowel_vav_holam,
+            "U+FB4B vav + holam",
+        ),
+        (
+            '\u{FB4C}',
+            is_hpf_consonant_vowel_bet_rafe,
+            "U+FB4C bet + rafe",
+        ),
+        (
+            '\u{FB4D}',
+            is_hpf_consonant_vowel_kaf_rafe,
+            "U+FB4D kaf + rafe",
+        ),
+        (
+            '\u{FB4E}',
+            is_hpf_consonant_vowel_pe_rafe,
+            "U+FB4E pe + rafe",
+        ),
+        (
+            '\u{FB4F}',
+            is_hpf_ligature_alef_lamed,
+            "U+FB4F alef-lamed ligature",
+        ),
     ];
 
     /// Unassigned codepoints inside U+FB1D–U+FB4F.
@@ -724,8 +883,8 @@ mod tests {
 
     #[test]
     fn accepts_nothing_outside_the_range() {
-        // start of the APF block, last Hebrew-block codepoint, 'a',
-        // first codepoint after the Hebrew subset of APF, U+10FFFF
+        // start of the HPF block, last Hebrew-block codepoint, 'a',
+        // first codepoint after the Hebrew subset of HPF, U+10FFFF
         let outsiders = ['\u{FB00}', '\u{05D0}', 'a', '\u{FB50}', '\u{10FFFF}'];
         for &(_, f, name) in ALL {
             for ch in outsiders {
@@ -748,24 +907,28 @@ mod tests {
     // / `ALL`, and against a wrong codepoint in `ALL`: every assigned codepoint
     // / of U+FB1D–U+FB4F must be accepted by at least one predicate, and the
     // / table must have one entry per assigned codepoint.
-    // #[test]
-    // fn table_covers_the_whole_block() {
-    //     assert_eq!(ALL.len(), 46, "one predicate per assigned codepoint");
+    #[test]
+    fn table_covers_the_whole_block() {
+        assert_eq!(ALL.len(), 46, "one predicate per assigned codepoint");
 
-    //     let mut uncovered: alloc::vec::Vec<u32> = alloc::vec::Vec::new();
-    //     for cp in 0xFB1D..=0xFB4F {
-    //         if UNASSIGNED.contains(&cp) {
-    //             continue;
-    //         }
-    //         let ch = char::from_u32(cp).expect("valid scalar value");
-    //         if !ALL.iter().any(|&(_, f, _)| f(ch)) {
-    //             uncovered.push(cp);
-    //         }
-    //     }
-    //     assert!(
-    //         uncovered.is_empty(),
-    //         "assigned codepoints with no accepting predicate: {:#X?}",
-    //         uncovered
-    //     );
-    // }
+        // 0xFB1D..=0xFB4F is 51 codepoints, so this can never overflow.
+        let mut uncovered = [0u32; 51];
+        let mut n = 0usize;
+        for cp in 0xFB1D..=0xFB4F {
+            if UNASSIGNED.contains(&cp) {
+                continue;
+            }
+            let ch = char::from_u32(cp).expect("valid scalar value");
+            if !ALL.iter().any(|&(_, f, _)| f(ch)) {
+                uncovered[n] = cp;
+                n += 1;
+            }
+        }
+        assert_eq!(
+            n,
+            0,
+            "assigned codepoints with no accepting predicate: {:#X?}",
+            &uncovered[..n]
+        );
+    }
 }

@@ -1,8 +1,8 @@
 //! Classification helpers for the Hebrew script: every character of the
-//! Hebrew block (U+0590–U+05FF) and the Hebrew presentation forms
-//! (U+FB1D–U+FB4F), exposed both as free functions and as a trait on `char`.
+//! Hebrew block (U+0590 .. U+05FF) and the Hebrew presentation forms
+//! (U+FB1D .. U+FB4F), exposed both as free functions and as a trait on `char`.
 //!
-//! The crate is `no_std` (except under `cfg(test)`), allocation-free, and
+//! The crate is *no_std* (except under *cfg(test)*), allocation-free, and
 //! keeps its own character tables in plain source, so it can be used in
 //! embedded and WASM builds as well as ordinary binaries.
 //!
@@ -11,44 +11,53 @@
 //! Hebrew text can reach you in two encodings that look alike but are not
 //! interchangeable:
 //!
-//! - the **Hebrew block**, U+0590–U+05FF: the ordinary letters, points
+//! - the **Hebrew block**, U+0590 .. U+05FF: the ordinary letters, points
 //!   (niqqud), cantillation accents, marks, punctuation and Yiddish
 //!   ligatures. This is what normalised, modern Hebrew text uses.
-//! - the **Hebrew presentation forms**, U+FB1D–U+FB4F: a subset of the
-//!   Alphabetic Presentation Forms block (U+FB00–U+FB4F). These are
+//!
+//! - the **Hebrew Presentation Forms**, U+FB1D .. U+FB4F: a subset of the
+//!   Alphabetic Presentation Forms block (U+FB00 .. U+FB4F). These are
 //!   legacy compatibility characters produced by precomposed glyph shapes —
 //!   shin/sin with their dots, letters with dagesh or rafe, wide letter
 //!   variants, and the alef–lamed ligature.
 //!
-//! A few codepoints in that span are unassigned: U+FB37, U+FB3D, U+FB3F,
-//! U+FB42 and U+FB45.
+//!   **Note!** 
+//!   A few codepoints in that span are **unassigned**:
+//!   U+FB37, U+FB3D, U+FB3F, U+FB42 and U+FB45.
 //!
 //! # Presentation forms are not their base letters
 //!
-//! This matters for text processing, and the crate deliberately does not
-//! hide it. The wide forms (U+FB20–U+FB28) and the alternative plus sign
+//! The wide forms (U+FB21 .. U+FB28) and the alternative plus sign
 //! (U+FB29) are **glyph variants only**: they carry no decomposition
 //! mapping and are not canonically equal to the letters they resemble.
-//! Likewise U+FB1D–U+FB4E are compatibility characters, not distinct
+//!
+//! Likewise U+FB1D .. U+FB4E are compatibility characters, not distinct
 //! Hebrew letters. Do not treat them as equal to their nominal base
 //! letters when comparing, indexing or hashing text; normalise first
-//! (for example with NFKC) and then classify.
+//! (for example with [unicode-normalization](https://docs.rs/unicode-normalization/0.1.26/unicode_normalization/)) and then classify.
 //!
 //! The `is_script_hbr*` predicates answer "does this codepoint belong to
 //! the Hebrew script?", so they return `true` for presentation forms too.
-//! The `is_hbr_*` predicates are narrower and cover the Hebrew block only,
+//!
+//! The `is_hbr_*` predicates are narrower and covers the Hebrew block only,
 //! which is why `is_script_hbr_consonant('\u{FB20}')` is `true` while
 //! `is_hbr_consonant('\u{FB20}')` is `false`.
+//!
+//! The `is_hpf_*` predicates are narrower and covers the Hebrew Presentation Forms only,
+//! which is why `is_script_hbr_consonant('\u{05D0}')` is `true` while
+//! `is_hpf_consonant('\u{05D0}')` is `false`.
 //!
 //! # Three ways to ask
 //!
 //! - **Free functions** — `is_script_hbr`, `is_hbr_consonant`,
 //!   `is_hpf_ligature`, and their many single-codepoint siblings, e.g.
-//!   `is_hbr_consonant_alef`. Good for `char` values and for use in
-//!   `const`-like contexts and combinators.
+//!   `is_hbr_consonant_alef`. 
+//!   Good for `char` values and for use in `const`-like contexts and combinators.
+//! 
 //! - **The [`HebrewUnicodeScript`] trait** — the same predicates as methods
 //!   on `char`, so `c.is_hbr_consonant()` reads naturally inside loops and
 //!   iterators.
+//! 
 //! - **Metadata** — [`unicode_version`], [`unicode_version_info`] and the
 //!   [`HEBREW_BLOCK`] / [`HEBREW_PRESENTATION_FORMS`] slices, for callers
 //!   that need to validate a codepoint range or report the Unicode
@@ -103,8 +112,7 @@
 //! # Naming
 //!
 //! - `hbr` — the Hebrew block.
-//! - `hpf` / `apf` — Hebrew presentation forms / Alphabetic Presentation
-//!   Forms (the older doc comments still say "APF" in places).
+//! - `hpf` — Hebrew presentation forms
 //! - `point` — niqqud and reading signs (vowel points, dagesh, rafe,
 //!   meteg, shin/sin dots); `accent` — the cantillation marks.
 

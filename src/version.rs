@@ -4,11 +4,12 @@
 //!
 //! - [`HEBREW_BLOCK`] — the complete, contiguous Hebrew block (U+0590–U+05FF).
 //! - [`HEBREW_PRESENTATION_FORMS`] — the Hebrew-*script subset* of the
-//!   Alphabetic Presentation Forms block (U+FB1D–U+FB4F). This is **not**
-//!   a Unicode block of its own: APF spans U+FB00–U+FB4F and also holds
-//!   Latin ligatures and Armenian forms. The range below is a documented
-//!   subset, which is why it implements [`UnicodeBlockSlice`] but is named
-//!   precisely rather than as a "block".
+//!   Alphabetic Presentation Forms block (U+FB1D–U+FB4F). 
+//!   This is **not** a Unicode block of its own: HPF spans U+FB00–U+FB4F and 
+//!   also holds Latin ligatures and Armenian forms. 
+//!   The range below is a documented subset, which is why it implements 
+//!   [`UnicodeBlockSlice`] but is named, precisely rather than as a "block".
+//! 
 //! # Unicode Version Information
 //!
 //! Declares which Unicode Standard version this library's **own** character
@@ -206,16 +207,7 @@ impl fmt::Display for BlockSubset {
 /// compared against upstream crates' declared baselines.
 pub const UNICODE_VERSION_TUPLE: (u8, u8, u8) = (18, 0, 0);
 
-/// Unicode Standard version against which all cantillation mark codepoints
-/// in this library were validated.
-///
-/// The cantillation marks of the Hebrew block (U+0590–U+05FF) have been
-/// unchanged since their introduction, so this value describes the
-/// library's testing baseline — consumer systems do not need to support
-/// this exact version.
-///
-/// See the [module documentation][self] for the precise scope of this
-/// claim and the upstream crates it does **not** cover.
+/// Unicode Standard version for this cratew
 ///
 /// # Example
 ///
@@ -259,8 +251,7 @@ pub struct UnicodeVersionInfo {
     /// Unicode Standard version this library's character data was
     /// validated against (e.g. `"18.0"`).
     ///
-    /// Provenance statement about this crate's own data only —
-    /// see the module documentation for upstream caveats.
+    /// Provenance statement about this crate's own data only
     pub version: &'static str,
 
     /// Version components matching [`version`], as `(major, minor, micro)`.

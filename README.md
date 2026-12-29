@@ -7,32 +7,6 @@
 [![Build & Test](https://github.com/Roestdev/hebrew_unicode_script/actions/workflows/build_and_test.yml/badge.svg)](https://github.com/Roestdev/hebrew_unicode_script/actions/workflows/build_and_test.yml)
 [![Clippy Analyze](https://github.com/Roestdev/hebrew_unicode_script/actions/workflows/rust-clippy.yml/badge.svg)](https://github.com/Roestdev/hebrew_unicode_script/actions/workflows/rust-clippy.yml)
 
-**Table of contents**<a name="toc"></a>
-<!-- toc -->
-- [Project Status](#project-status)
-- [Description](#description-)
-- [Examples ](#examples-)
-  - [Using the function API](#using-the-function-api)
-  - [Using the trait API](#using-the-trait-api)
-- [Characteristics](#characteristics)
-- [Install](#install-)
-- [Safety](#safety-)
-- [Panics](#panics-)
-- [Errors](#errors)
-- [Notes](#notes)
-  - [Points](#points)
-  - [Letters](#letters)
-- [References](#references)
-  - [Unicode Script 'Hebrew'](#unicode-script-hebrew)
-  - [Unicode Block 'Hebrew'(HBR)](#unicode-block-hebrew-(HBR))
-  - [Hebrew Presentation Forms (HPF)](#unicode-block-alphabetic-presentation-forms-apf)
-  - [Unicode problems for Hebrew](#unicode-problems-for-hebrew)
-- [License](#license)
-  - [Contribution](#contribution)
-- [Questions, requests, bugs](#questions-requests-bugs)
-
-<!-- tocstop -->
-
 ## Project Status 
 
 **This project is currently in maintenance mode.**
@@ -45,7 +19,7 @@
 
 ## Description <a name="description"></a>
 
-This crate (`hebrew_unicode_script`) is a low-level library written in Rust and designed to facilitate the identification and validation of Unicode characters (Unicode code points) related to the **Hebrew** script (unicode block Hebrew and a subset of the unicode block APF).
+This crate (`hebrew_unicode_script`) is a low-level library written in Rust and designed to facilitate the identification and validation of Unicode characters (Unicode code points) related to the **Hebrew** script (unicode block Hebrew and a subset of the unicode block HPF).
 
 Both a check on individual characters and membership of collections are possible. Examples of collections are vowels, Yiddish characters, punctations etc.. 
 
@@ -254,9 +228,9 @@ All (trait)functions return either true *or* false.
 ### Points
 
 - Hebrew **points** can be subdivided in:
-  - Vowels (code points: *U+05B4 .. U+05BB and U+05C7*)
+  - Vowels (code points: *U+05B4 .. U+05BB, U+05C7 and U+05C*8)
   - Semi-Vowels (code points: *U+05B0 .. U+05B3*)  
-  - Reading Signs (code points: *U+05BC, U+05BD, U+05BF, U+05C1, U+05C2 and U+FB1E*)
+  - Reading Signs (code points: *U+05BC, U+05BD, U+05BF, U+05C1, U+05C2, U+05C9 and U+FB1E*)
 
 ### Letters
 
@@ -280,7 +254,7 @@ All (trait)functions return either true *or* false.
 
  - See [Alphabetic Presentation Forms](<https://www.unicode.org/Public/18.0.0/charts/PDF/UFB00.pdf>)
  
-   **Note:** only the **subset** `Hebrew Presentation Forms` of the APF is used. (code-point range: *U+FB1D .. U+FB4F*)
+   **Note:** only the **subset** `Hebrew Presentation Forms` of the HPF is used. (code-point range: *U+FB1D .. U+FB4F*)
  
 
 ### Unicode problems for Hebrew

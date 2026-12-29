@@ -9,14 +9,15 @@
 //!
 //! The block is split by role:
 //!
-//! | Submodule | Codepoints |
-//! |---|---|
-//! | [`hebrew_accents`] | U+0591–U+05AE, the cantillation marks |
-//! | [`hebrew_marks`] | U+05AF, U+05C4, U+05C5 |
-//! | [`hebrew_points`] | U+05B0–U+05C7 plus U+05C8/U+05C9 (niqqud, dagesh, meteg, rafe, shin/sin dots) |
-//! | [`hebrew_punctuations`] | U+05BE, U+05C0, U+05C3, U+05C6, U+05F3, U+05F4 |
-//! | [`hebrew_consonants`] | U+05D0–U+05EA, including the five final forms |
-//! | [`hebrew_misc`] | U+05EF yod triangle, U+05F0–U+05F2 Yiddish ligatures |
+//! | Submodule               | Codepoints |
+//! |-------------------------|------------|
+//! | [`hebrew_accent`]       | U+0591–U+05AE, the cantillation marks |
+//! | [`hebrew_mark`]         | U+05AF, U+05C4, U+05C5 |
+//! | [`hebrew_point`]        | U+05B0–U+05C7 plus U+05C8/U+05C9 (niqqud, dagesh, meteg, rafe, shin/sin dots) |
+//! | [`hebrew_punctuation`]  | U+05BE, U+05C0, U+05C3, U+05C6, U+05F3, U+05F4 |
+//! | [`hebrew_consonant`]    | U+05D0–U+05EA, including the five final forms |
+//! | [`hebrew_ligature`]     | U+05F0–U+05F2 Yiddish ligatures |
+//! | [`hebrew_other`]        | U+05EF yod triangle |
 //!
 //! Group-level unions (`is_hbr_consonant`, `is_hbr_consonant_normal`,
 //! `is_hbr_consonant_final`, `is_hbr_point`, …) are not defined here; they
@@ -99,7 +100,7 @@ pub mod hebrew_consonant {
     /// assert!(is_hbr_consonant_vav(consonant));
     /// ```
     pub fn is_hbr_consonant_vav(c: char) -> bool {
-        // U+U+05D5
+        // U+05D5
         matches!(c, '\u{05D5}')
     }
     /// Checks if the given character is a HBR consonant zayin.

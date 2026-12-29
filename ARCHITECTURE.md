@@ -2,16 +2,11 @@
 
 This library contains a number of layered functions.
 
-
 The first layer contains control of an individual unicode code points as listed in the unicode blocks `Hebrew` and `Alphabetic Presentation Forms` (AFP).
-
 
 Within each **unicode block** there are a number of collections to be named. These collections consist of related unicode code points.  There are also a number of collections of collections.
 
-
-Within the **unicode scipt Hebrew**, there are a number of collections, which contain items from both the unicode blocks `Hebrew` and `AFP`.
-
-![Code Coverage](doc/images/architecture.png)
+Within the **unicode scipt Hebrew**, there are a number of [collections](doc/images/architecture.png), which contain items from both the unicode blocks `Hebrew` and `AFP`.
 
 # Crate layout
 

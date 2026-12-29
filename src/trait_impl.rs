@@ -93,7 +93,7 @@ impl HebrewUnicodeScript for char {
     fn is_hpf_ligature(&self) -> bool {
         is_hpf_ligature(*self)
     }
-    fn is_hpf_consonant_alternatives(&self) -> bool {
+    fn is_hpf_consonant_alternative(&self) -> bool {
         is_hpf_consonant_alternative(*self)
     }
     fn is_hpf_consonant_wide(&self) -> bool {
@@ -605,7 +605,7 @@ mod test_ {
     fn test_hbr_ligature_yiddish() {
         assert!(!'a'.is_hbr_ligature_yiddish());
     }
-    //unicode bolck APF (collections)
+    // HPF
     #[test]
     fn test_hpf_block() {
         assert!(!'a'.is_hebrew_presentation_form());
@@ -623,7 +623,7 @@ mod test_ {
 
     #[test]
     fn test_hpf_alternative() {
-        assert!(!'a'.is_hpf_consonant_alternatives());
+        assert!(!'a'.is_hpf_consonant_alternative());
     }
 
     #[test]

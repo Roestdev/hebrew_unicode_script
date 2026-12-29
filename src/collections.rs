@@ -518,7 +518,7 @@ pub mod hebrew_presentation_forms {
     /*
      *   apf consonant with a vowel(s)-(33x)
      */
-    /// Checks if the given character is an APF letter with vowel sign
+    /// Checks if the given character is an HPF letter with vowel sign
     ///
     /// # Example
     ///
@@ -636,7 +636,7 @@ pub mod hebrew_presentation_forms {
     /*
         apf ligatures - (2x)
     */
-    /// Checks if the given character is an APF ligature.
+    /// Checks if the given character is an HPF ligature.
     ///
     /// ```
     /// use hebrew_unicode_script::is_hpf_ligature;
@@ -736,7 +736,7 @@ mod test_functions {
     }
     #[test]
     fn test_hbr_point_reading_sign() {
-        assert!(is_hbr_point_reading_sign('ֽ')); // todo
+        assert!(is_hbr_point_reading_sign('ֽ'));
     }
     #[test]
     fn test_hbr_puncuation() {
@@ -818,7 +818,7 @@ mod test_functions {
         assert!(is_script_hbr(test_ch));
         assert!(!is_script_hbr_point(test_ch));
         assert!(!is_script_hbr_point_reading_sign(test_ch));
-        assert!(!is_script_hbr_consonant(test_ch)); // TODO
+        assert!(!is_script_hbr_consonant(test_ch));
         assert!(!is_script_hbr_ligature_yiddish(test_ch));
         assert!(!is_script_hbr_ligature(test_ch));
 
@@ -907,7 +907,7 @@ mod test_functions {
         assert!(is_script_hbr(test_ch));
         assert!(!is_script_hbr_point(test_ch));
         assert!(!is_script_hbr_point_reading_sign(test_ch));
-        assert!(!is_script_hbr_consonant(test_ch)); //TODO
+        assert!(!is_script_hbr_consonant(test_ch));
         assert!(!is_script_hbr_ligature_yiddish(test_ch));
         assert!(!is_script_hbr_ligature(test_ch));
 
