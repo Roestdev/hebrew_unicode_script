@@ -23,6 +23,401 @@
 //! `is_hbr_consonant_final`, `is_hbr_point`, …) are not defined here; they
 //! live in `collections.rs` and compose these predicates.
 
+/// Cantillation marks (accents), U+0591–U+05AE.
+pub mod hebrew_accent {
+
+    /// Checks if the given character is a HBR accent etnahta.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_etnahta;
+    ///
+    /// let accent = '֑';
+    /// assert!(is_hbr_accent_etnahta(accent));
+    /// ```
+    pub fn is_hbr_accent_etnahta(c: char) -> bool {
+        // U+0591
+        matches!(c, '\u{0591}')
+    }
+    /// Checks if the given character is a HBR accent segol.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_segol;
+    ///
+    /// let accent = '֒';
+    /// assert!(is_hbr_accent_segol(accent));
+    /// ```
+    pub fn is_hbr_accent_segol(c: char) -> bool {
+        // U+0592
+        matches!(c, '\u{0592}')
+    }
+    /// Checks if the given character is a HBR accent shalshelet.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_shalshelet;
+    ///
+    /// let accent = '֓';
+    /// assert!(is_hbr_accent_shalshelet(accent));
+    /// ```
+    pub fn is_hbr_accent_shalshelet(c: char) -> bool {
+        // U+0593
+        matches!(c, '\u{0593}')
+    }
+    /// Checks if the given character is a HBR accent zaqef-qatan.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_zaqef_qatan;
+    ///
+    /// let accent = '֔';
+    /// assert!(is_hbr_accent_zaqef_qatan(accent));
+    /// ```
+    pub fn is_hbr_accent_zaqef_qatan(c: char) -> bool {
+        // U+0594
+        matches!(c, '\u{0594}')
+    }
+    /// Checks if the given character is a HBR accent zaqef-gadol.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_zaqef_gadol;
+    ///
+    /// let accent = '֕';
+    /// assert!(is_hbr_accent_zaqef_gadol(accent));
+    /// ```
+    pub fn is_hbr_accent_zaqef_gadol(c: char) -> bool {
+        // U+0595
+        matches!(c, '\u{0595}')
+    }
+    /// Checks if the given character is a HBR accent tipeha.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_tipeha;
+    ///
+    /// let accent = '֖';
+    /// assert!(is_hbr_accent_tipeha(accent));
+    /// ```
+    pub fn is_hbr_accent_tipeha(c: char) -> bool {
+        // U+0596
+        matches!(c, '\u{0596}')
+    }
+    /// Checks if the given character is a HBR accent revia.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_revia;
+    ///
+    /// let accent = '֗';
+    /// assert!(is_hbr_accent_revia(accent));
+    /// ```
+    pub fn is_hbr_accent_revia(c: char) -> bool {
+        // U+0597
+        matches!(c, '\u{0597}')
+    }
+    /// Checks if the given character is a HBR accent zarqa.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_zarqa;
+    ///
+    /// let accent = '֘';
+    /// assert!(is_hbr_accent_zarqa(accent));
+    /// ```
+    pub fn is_hbr_accent_zarqa(c: char) -> bool {
+        // U+0598
+        matches!(c, '\u{0598}')
+    }
+    /// Checks if the given character is a HBR accent pashta.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_pashta;
+    ///
+    /// let accent = '֙';
+    /// assert!(is_hbr_accent_pashta(accent));
+    /// ```
+    pub fn is_hbr_accent_pashta(c: char) -> bool {
+        // U+0599
+        matches!(c, '\u{0599}')
+    }
+    /// Checks if the given character is a HBR accent yetiv.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_yetiv;
+    ///
+    /// let accent = '֚';
+    /// assert!(is_hbr_accent_yetiv(accent));
+    /// ```
+    pub fn is_hbr_accent_yetiv(c: char) -> bool {
+        // U+059A
+        matches!(c, '\u{059A}')
+    }
+    /// Checks if the given character is a HBR accent tevir.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_tevir;
+    ///
+    /// let accent = '֛';
+    /// assert!(is_hbr_accent_tevir(accent));
+    /// ```
+    pub fn is_hbr_accent_tevir(c: char) -> bool {
+        // U+059B
+        matches!(c, '\u{059B}')
+    }
+    /// Checks if the given character is a HBR accent geresh.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_geresh;
+    ///
+    /// let accent = '֜';
+    /// assert!(is_hbr_accent_geresh(accent));
+    /// ```
+    pub fn is_hbr_accent_geresh(c: char) -> bool {
+        // U+059C
+        matches!(c, '\u{059C}')
+    }
+    /// Checks if the given character is a HBR accent geresh-muqdam.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_geresh_muqdam;
+    ///
+    /// let accent = '֝';
+    /// assert!(is_hbr_accent_geresh_muqdam(accent));
+    /// ```
+    pub fn is_hbr_accent_geresh_muqdam(c: char) -> bool {
+        // U+059D
+        matches!(c, '\u{059D}')
+    }
+    /// Checks if the given character is a HBR accent gershayim.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_gershayim;
+    ///
+    /// let accent = '֞';
+    /// assert!(is_hbr_accent_gershayim(accent));
+    /// ```
+    pub fn is_hbr_accent_gershayim(c: char) -> bool {
+        // U+059E
+        matches!(c, '\u{059E}')
+    }
+    /// Checks if the given character is a HBR accent qarney-para.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_qarney_para;
+    ///
+    /// let accent = '֟';
+    /// assert!(is_hbr_accent_qarney_para(accent));
+    /// ```
+    pub fn is_hbr_accent_qarney_para(c: char) -> bool {
+        // U+059F
+        matches!(c, '\u{059F}')
+    }
+    /// Checks if the given character is a HBR accent telisha-gedola.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_telisha_gedola;
+    ///
+    /// let accent = '֠';
+    /// assert!(is_hbr_accent_telisha_gedola(accent));
+    /// ```
+    pub fn is_hbr_accent_telisha_gedola(c: char) -> bool {
+        // U+05A0
+        matches!(c, '\u{05A0}')
+    }
+    /// Checks if the given character is a HBR accent pazer.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_pazer;
+    ///
+    /// let accent = '֡';
+    /// assert!(is_hbr_accent_pazer(accent));
+    /// ```
+    pub fn is_hbr_accent_pazer(c: char) -> bool {
+        // U+05A1
+        matches!(c, '\u{05A1}')
+    }
+    /// Checks if the given character is a HBR accent atnah-hafukh.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_atnah_hafukh;
+    ///
+    /// let accent = '֢';
+    /// assert!(is_hbr_accent_atnah_hafukh(accent));
+    /// ```
+    pub fn is_hbr_accent_atnah_hafukh(c: char) -> bool {
+        // U+05A2
+        matches!(c, '\u{05A2}')
+    }
+    /// Checks if the given character is a HBR accent munah.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_munah;
+    ///
+    /// let accent = '֣';
+    /// assert!(is_hbr_accent_munah(accent));
+    /// ```
+    pub fn is_hbr_accent_munah(c: char) -> bool {
+        // U+05A3
+        matches!(c, '\u{05A3}')
+    }
+    /// Checks if the given character is a HBR accent mahapakh.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_mahapakh;
+    ///
+    /// let accent = '֤';
+    /// assert!(is_hbr_accent_mahapakh(accent));
+    /// ```
+    pub fn is_hbr_accent_mahapakh(c: char) -> bool {
+        // U+05A4
+        matches!(c, '\u{05A4}')
+    }
+    /// Checks if the given character is a HBR accent merkha.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_merkha;
+    ///
+    /// let accent = '֥';
+    /// assert!(is_hbr_accent_merkha(accent));
+    /// ```
+    pub fn is_hbr_accent_merkha(c: char) -> bool {
+        // U+05A5
+        matches!(c, '\u{05A5}')
+    }
+    /// Checks if the given character is a HBR accent merkha-kefula.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_merkha_kefula;
+    ///
+    /// let accent = '֦';
+    /// assert!(is_hbr_accent_merkha_kefula(accent));
+    /// ```
+    pub fn is_hbr_accent_merkha_kefula(c: char) -> bool {
+        // U+05A6
+        matches!(c, '\u{05A6}')
+    }
+    /// Checks if the given character is a HBR accent darga.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_darga;
+    ///
+    /// let accent = '֧';
+    /// assert!(is_hbr_accent_darga(accent));
+    /// ```
+    pub fn is_hbr_accent_darga(c: char) -> bool {
+        // U+05A7
+        matches!(c, '\u{05A7}')
+    }
+    /// Checks if the given character is a HBR accent qadma.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_qadma;
+    ///
+    /// let accent = '֨';
+    /// assert!(is_hbr_accent_qadma(accent));
+    /// ```
+    pub fn is_hbr_accent_qadma(c: char) -> bool {
+        // U+05A8
+        matches!(c, '\u{05A8}')
+    }
+    /// Checks if the given character is a HBR accent telisha-qetana.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_telisha_qetana;
+    ///
+    /// let accent = '֩';
+    /// assert!(is_hbr_accent_telisha_qetana(accent));
+    /// ```
+    pub fn is_hbr_accent_telisha_qetana(c: char) -> bool {
+        // U+05A9
+        matches!(c, '\u{05A9}')
+    }
+    /// Checks if the given character is a HBR accent yerah-ben-yomo.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_yerah_ben_yomo;
+    ///
+    /// let accent = '֪';
+    /// assert!(is_hbr_accent_yerah_ben_yomo(accent));
+    /// ```
+    pub fn is_hbr_accent_yerah_ben_yomo(c: char) -> bool {
+        // U+05AA
+        matches!(c, '\u{05AA}')
+    }
+    /// Checks if the given character is a HBR accent ole.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_ole;
+    ///
+    /// let accent = '֫';
+    /// assert!(is_hbr_accent_ole(accent));
+    /// ```
+    pub fn is_hbr_accent_ole(c: char) -> bool {
+        // U+05AB
+        matches!(c, '\u{05AB}')
+    }
+    /// Checks if the given character is a HBR accent iluy.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_iluy;
+    ///
+    /// let accent = '֬';
+    /// assert!(is_hbr_accent_iluy(accent));
+    /// ```
+    pub fn is_hbr_accent_iluy(c: char) -> bool {
+        // U+05AC
+        matches!(c, '\u{05AC}')
+    }
+    /// Checks if the given character is a HBR accent dehi.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_dehi;
+    ///
+    /// let accent = '֭';
+    /// assert!(is_hbr_accent_dehi(accent));
+    /// ```
+    pub fn is_hbr_accent_dehi(c: char) -> bool {
+        // U+05AD
+        matches!(c, '\u{05AD}')
+    }
+    /// Checks if the given character is a HBR accent zinor.
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hbr_accent_zinor;
+    ///
+    /// let accent = '֮';
+    /// assert!(is_hbr_accent_zinor(accent));
+    /// ```
+    pub fn is_hbr_accent_zinor(c: char) -> bool {
+        // U+05AE
+        matches!(c, '\u{05AE}')
+    }
+}
+
 /// HEBREW LETTER … — the 27 consonants, U+05D0–U+05EA, including final forms
 pub mod hebrew_consonant {
     /// Checks if the given character is a HBR consonant alef.
@@ -628,7 +1023,7 @@ pub mod hebrew_point {
     }
     /// Checks if the given character is a HBR point dages hazaq mudgash
     ///
-    /// Used in texts that distinhuish dagesh hazaq from dagesh qal
+    /// Used in texts that distinquish dagesh hazaq from dagesh qal
     ///
     /// # Example
     /// ```
@@ -642,402 +1037,6 @@ pub mod hebrew_point {
         matches!(c, '\u{05C9}')
     }
 }
-
-/// Cantillation marks (accents), U+0591–U+05AE.
-pub mod hebrew_accent {
-
-    /// Checks if the given character is a HBR accent etnahta.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_etnahta;
-    ///
-    /// let accent = '֑';
-    /// assert!(is_hbr_accent_etnahta(accent));
-    /// ```
-    pub fn is_hbr_accent_etnahta(c: char) -> bool {
-        // U+0591
-        matches!(c, '\u{0591}')
-    }
-    /// Checks if the given character is a HBR accent segol.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_segol;
-    ///
-    /// let accent = '֒';
-    /// assert!(is_hbr_accent_segol(accent));
-    /// ```
-    pub fn is_hbr_accent_segol(c: char) -> bool {
-        // U+0592
-        matches!(c, '\u{0592}')
-    }
-    /// Checks if the given character is a HBR accent shalshelet.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_shalshelet;
-    ///
-    /// let accent = '֓';
-    /// assert!(is_hbr_accent_shalshelet(accent));
-    /// ```
-    pub fn is_hbr_accent_shalshelet(c: char) -> bool {
-        // U+0593
-        matches!(c, '\u{0593}')
-    }
-    /// Checks if the given character is a HBR accent zaqef-qatan.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_zaqef_qatan;
-    ///
-    /// let accent = '֔';
-    /// assert!(is_hbr_accent_zaqef_qatan(accent));
-    /// ```
-    pub fn is_hbr_accent_zaqef_qatan(c: char) -> bool {
-        // U+0594
-        matches!(c, '\u{0594}')
-    }
-    /// Checks if the given character is a HBR accent zaqef-gadol.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_zaqef_gadol;
-    ///
-    /// let accent = '֕';
-    /// assert!(is_hbr_accent_zaqef_gadol(accent));
-    /// ```
-    pub fn is_hbr_accent_zaqef_gadol(c: char) -> bool {
-        // U+0595
-        matches!(c, '\u{0595}')
-    }
-    /// Checks if the given character is a HBR accent tipeha.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_tipeha;
-    ///
-    /// let accent = '֖';
-    /// assert!(is_hbr_accent_tipeha(accent));
-    /// ```
-    pub fn is_hbr_accent_tipeha(c: char) -> bool {
-        // U+0596
-        matches!(c, '\u{0596}')
-    }
-    /// Checks if the given character is a HBR accent revia.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_revia;
-    ///
-    /// let accent = '֗';
-    /// assert!(is_hbr_accent_revia(accent));
-    /// ```
-    pub fn is_hbr_accent_revia(c: char) -> bool {
-        // U+0597
-        matches!(c, '\u{0597}')
-    }
-    /// Checks if the given character is a HBR accent zarqa.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_zarqa;
-    ///
-    /// let accent = '֘';
-    /// assert!(is_hbr_accent_zarqa(accent));
-    /// ```
-    pub fn is_hbr_accent_zarqa(c: char) -> bool {
-        // U+0598
-        matches!(c, '\u{0598}')
-    }
-    /// Checks if the given character is a HBR accent pashta.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_pashta;
-    ///
-    /// let accent = '֙';
-    /// assert!(is_hbr_accent_pashta(accent));
-    /// ```
-    pub fn is_hbr_accent_pashta(c: char) -> bool {
-        // U+0599
-        matches!(c, '\u{0599}')
-    }
-    /// Checks if the given character is a HBR accent yetiv.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_yetiv;
-    ///
-    /// let accent = '֚';
-    /// assert!(is_hbr_accent_yetiv(accent));
-    /// ```
-    pub fn is_hbr_accent_yetiv(c: char) -> bool {
-        // U+059A
-        matches!(c, '\u{059A}')
-    }
-    /// Checks if the given character is a HBR accent tevir.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_tevir;
-    ///
-    /// let accent = '֛';
-    /// assert!(is_hbr_accent_tevir(accent));
-    /// ```
-    pub fn is_hbr_accent_tevir(c: char) -> bool {
-        // U+059B
-        matches!(c, '\u{059B}')
-    }
-    /// Checks if the given character is a HBR accent geresh.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_geresh;
-    ///
-    /// let accent = '֜';
-    /// assert!(is_hbr_accent_geresh(accent));
-    /// ```
-    pub fn is_hbr_accent_geresh(c: char) -> bool {
-        // U+059C
-        matches!(c, '\u{059C}')
-    }
-    /// Checks if the given character is a HBR accent geresh-muqdam.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_geresh_muqdam;
-    ///
-    /// let accent = '֝';
-    /// assert!(is_hbr_accent_geresh_muqdam(accent));
-    /// ```
-    pub fn is_hbr_accent_geresh_muqdam(c: char) -> bool {
-        // U+059D
-        matches!(c, '\u{059D}')
-    }
-    /// Checks if the given character is a HBR accent gershayim.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_gershayim;
-    ///
-    /// let accent = '֞';
-    /// assert!(is_hbr_accent_gershayim(accent));
-    /// ```
-    pub fn is_hbr_accent_gershayim(c: char) -> bool {
-        // U+059E
-        matches!(c, '\u{059E}')
-    }
-    /// Checks if the given character is a HBR accent qarney-para.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_qarney_para;
-    ///
-    /// let accent = '֟';
-    /// assert!(is_hbr_accent_qarney_para(accent));
-    /// ```
-    pub fn is_hbr_accent_qarney_para(c: char) -> bool {
-        // U+059F
-        matches!(c, '\u{059F}')
-    }
-    /// Checks if the given character is a HBR accent telisha-gedola.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_telisha_gedola;
-    ///
-    /// let accent = '֠';
-    /// assert!(is_hbr_accent_telisha_gedola(accent));
-    /// ```
-    pub fn is_hbr_accent_telisha_gedola(c: char) -> bool {
-        // U+05A0
-        matches!(c, '\u{05A0}')
-    }
-    /// Checks if the given character is a HBR accent pazer.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_pazer;
-    ///
-    /// let accent = '֡';
-    /// assert!(is_hbr_accent_pazer(accent));
-    /// ```
-    pub fn is_hbr_accent_pazer(c: char) -> bool {
-        // U+05A1
-        matches!(c, '\u{05A1}')
-    }
-    /// Checks if the given character is a HBR accent atnah-hafukh.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_atnah_hafukh;
-    ///
-    /// let accent = '֢';
-    /// assert!(is_hbr_accent_atnah_hafukh(accent));
-    /// ```
-    pub fn is_hbr_accent_atnah_hafukh(c: char) -> bool {
-        // U+05A2
-        matches!(c, '\u{05A2}')
-    }
-    /// Checks if the given character is a HBR accent munah.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_munah;
-    ///
-    /// let accent = '֣';
-    /// assert!(is_hbr_accent_munah(accent));
-    /// ```
-    pub fn is_hbr_accent_munah(c: char) -> bool {
-        // U+05A3
-        matches!(c, '\u{05A3}')
-    }
-    /// Checks if the given character is a HBR accent mahapakh.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_mahapakh;
-    ///
-    /// let accent = '֤';
-    /// assert!(is_hbr_accent_mahapakh(accent));
-    /// ```
-    pub fn is_hbr_accent_mahapakh(c: char) -> bool {
-        // U+05A4
-        matches!(c, '\u{05A4}')
-    }
-    /// Checks if the given character is a HBR accent merkha.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_merkha;
-    ///
-    /// let accent = '֥';
-    /// assert!(is_hbr_accent_merkha(accent));
-    /// ```
-    pub fn is_hbr_accent_merkha(c: char) -> bool {
-        // U+05A5
-        matches!(c, '\u{05A5}')
-    }
-    /// Checks if the given character is a HBR accent merkha-kefula.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_merkha_kefula;
-    ///
-    /// let accent = '֦';
-    /// assert!(is_hbr_accent_merkha_kefula(accent));
-    /// ```
-    pub fn is_hbr_accent_merkha_kefula(c: char) -> bool {
-        // U+05A6
-        matches!(c, '\u{05A6}')
-    }
-    /// Checks if the given character is a HBR accent darga.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_darga;
-    ///
-    /// let accent = '֧';
-    /// assert!(is_hbr_accent_darga(accent));
-    /// ```
-    pub fn is_hbr_accent_darga(c: char) -> bool {
-        // U+05A7
-        matches!(c, '\u{05A7}')
-    }
-    /// Checks if the given character is a HBR accent qadma.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_qadma;
-    ///
-    /// let accent = '֨';
-    /// assert!(is_hbr_accent_qadma(accent));
-    /// ```
-    pub fn is_hbr_accent_qadma(c: char) -> bool {
-        // U+05A8
-        matches!(c, '\u{05A8}')
-    }
-    /// Checks if the given character is a HBR accent telisha-qetana.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_telisha_qetana;
-    ///
-    /// let accent = '֩';
-    /// assert!(is_hbr_accent_telisha_qetana(accent));
-    /// ```
-    pub fn is_hbr_accent_telisha_qetana(c: char) -> bool {
-        // U+05A9
-        matches!(c, '\u{05A9}')
-    }
-    /// Checks if the given character is a HBR accent yerah-ben-yomo.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_yerah_ben_yomo;
-    ///
-    /// let accent = '֪';
-    /// assert!(is_hbr_accent_yerah_ben_yomo(accent));
-    /// ```
-    pub fn is_hbr_accent_yerah_ben_yomo(c: char) -> bool {
-        // U+05AA
-        matches!(c, '\u{05AA}')
-    }
-    /// Checks if the given character is a HBR accent ole.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_ole;
-    ///
-    /// let accent = '֫';
-    /// assert!(is_hbr_accent_ole(accent));
-    /// ```
-    pub fn is_hbr_accent_ole(c: char) -> bool {
-        // U+05AB
-        matches!(c, '\u{05AB}')
-    }
-    /// Checks if the given character is a HBR accent iluy.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_iluy;
-    ///
-    /// let accent = '֬';
-    /// assert!(is_hbr_accent_iluy(accent));
-    /// ```
-    pub fn is_hbr_accent_iluy(c: char) -> bool {
-        // U+05AC
-        matches!(c, '\u{05AC}')
-    }
-    /// Checks if the given character is a HBR accent dehi.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_dehi;
-    ///
-    /// let accent = '֭';
-    /// assert!(is_hbr_accent_dehi(accent));
-    /// ```
-    pub fn is_hbr_accent_dehi(c: char) -> bool {
-        // U+05AD
-        matches!(c, '\u{05AD}')
-    }
-    /// Checks if the given character is a HBR accent zinor.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hbr_accent_zinor;
-    ///
-    /// let accent = '֮';
-    /// assert!(is_hbr_accent_zinor(accent));
-    /// ```
-    pub fn is_hbr_accent_zinor(c: char) -> bool {
-        // U+05AE
-        matches!(c, '\u{05AE}')
-    }
-}
-
 /// Masora marks: masora circle, upper dot, lower dot (U+05AF, U+05C4, U+05C5).
 pub mod hebrew_mark {
     /// Checks if the given character is a HBR mark masora-circle.

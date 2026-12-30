@@ -4,56 +4,21 @@
 //!
 //! - [`HEBREW_BLOCK`] — the complete, contiguous Hebrew block (U+0590–U+05FF).
 //! - [`HEBREW_PRESENTATION_FORMS`] — the Hebrew-*script subset* of the
-//!   Alphabetic Presentation Forms block (U+FB1D–U+FB4F). 
-//!   This is **not** a Unicode block of its own: HPF spans U+FB00–U+FB4F and 
-//!   also holds Latin ligatures and Armenian forms. 
-//!   The range below is a documented subset, which is why it implements 
+//!   Alphabetic Presentation Forms block (U+FB1D–U+FB4F).
+//!   This is **not** a Unicode block of its own: HPF spans U+FB00–U+FB4F and
+//!   also holds Latin ligatures and Armenian forms.
+//!   The range below is a documented subset, which is why it implements
 //!   [`UnicodeBlockSlice`] but is named, precisely rather than as a "block".
-//! 
+//!
 //! # Unicode Version Information
 //!
 //! Declares which Unicode Standard version this library's **own** character
 //! data was validated against, and which codepoint block the cantillation
 //! marks occupy.
 //!
-//! ## What this version covers
+//! ## Scope
 //!
-//! The declared version is a **provenance statement** about the data this
-//! crate curates itself:
-//!
-//! - the Hebrew block span (U+0590–U+05FF) used for range checks,
-//! - the manual spot-checks of every cantillation codepoint used by the
-//!   accent tables.
-//!
-//! It is **not a minimum requirement for consumers**: the cantillation
-//! marks themselves (U+0591–U+05AF band) have been unchanged since their
-//! introduction in the Unicode 2.0/3.0 era, and any environment capable of
-//! rendering Hebrew handles them identically.
-//!
-//! ## Scope and limits
-//!
-//! Not all Unicode decisions in this crate stem from this constant.
-//! Runtime script and block classification is delegated to upstream
-//! crates, each bundling its own Unicode tables:
-//!
-//! - `hebrew_unicode_script` powers consonant/final-form/block
-//!   classification during sentence validation,
-//! - the `regex` and `fancy-regex` engines resolve `\p{Hebrew}` from
-//!   their own bundled Unicode data.
-//!
-//! When those crates update their Unicode baselines, classification
-//! behavior may change even while the constant declared here stays the
-//! same. The *unicode_baseline_matches_upstream* (see below) test ties the baselines
-//! together so such drift cannot go unnoticed.
-//!
-//! ## What changed in Unicode 18.0
-//!
-//! While the cantillation marks are stable, the Hebrew **block as a whole
-//! is not frozen**: Unicode 18.0 added two new codepoints to the block
-//! (U+05C8 HEBREW POINT SHEVA NA MUDGASH and U+05C9 HEBREW POINT DAGESH
-//! HAZAQ MUDGASH). Neither is a cantillation mark and neither affects
-//! any data in this crate, but consumers iterating the whole block will
-//! see them appear from Unicode 18.0 onwards.
+//! The scope is Unicode 18.0
 //!
 //! ## Quick Start
 //!

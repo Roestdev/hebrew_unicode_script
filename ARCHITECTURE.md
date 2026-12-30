@@ -2,109 +2,71 @@
 
 This library contains a number of layered functions.
 
-The first layer contains control of an individual unicode code points as listed in the unicode blocks `Hebrew` and `Alphabetic Presentation Forms` (AFP).
+The first layer contains control of individual Unicode code points as listed
+in the Unicode blocks `Hebrew` (HBR) and `Alphabetic Presentation Forms`
+(APF). This crate uses the abbreviation **HPF** (Hebrew Presentation Forms)
+for the Hebrew subset of the latter block.
 
-Within each **unicode block** there are a number of collections to be named. These collections consist of related unicode code points.  There are also a number of collections of collections.
+Within each **Unicode block** there are a number of collections to be named.
+These collections consist of related Unicode code points. There are also a
+number of collections of collections — for example, the Hebrew-block point
+collection is itself composed of the vowel, semi-vowel and reading-sign
+sub-collections.
 
-Within the **unicode scipt Hebrew**, there are a number of [collections](doc/images/architecture.png), which contain items from both the unicode blocks `Hebrew` and `AFP`.
+Within the **Unicode script Hebrew**, there are a number of
+[collections](doc/images/architecture.png), which contain items from both the
+Unicode block `Hebrew` and the Hebrew presentation forms.
+
+> Note: the relative links in this file (`src/…`, `doc/…`) resolve on GitHub,
+> not on docs.rs.
 
 # Crate layout
 
 The layout of the crate is as follows:
 
 - [unicode_block_hbr.rs](src/unicode_block_hbr.rs)
-  
-  > Contains all functions for testing individual characters (that are applicable) within the unicode code page: *Hebrew*.
+
+  > Contains all functions for testing individual characters (that are
+  > applicable) within the Unicode block: *Hebrew*.
 
 - [hebrew_presentation_forms.rs](src/hebrew_presentation_forms.rs)
-  
-  > Contains all functions for testing individual characters (that are applicable) within the unicode code page: *Alphabetic Presentation Form*.
+
+  > Contains all functions for testing individual characters (that are
+  > applicable) within the Hebrew subset (U+FB1D–U+FB4F) of the Unicode
+  > block: *Alphabetic Presentation Forms*.
 
 - [collections.rs](src/collections.rs)
-  
-  > Contains all functions related to collections of individual characters or collections of collections.
+
+  > Contains all functions related to collections of individual characters or
+  > collections of collections.
 
 - [trait_def.rs](src/trait_def.rs)
-  
+
   > Contains the trait definitions for all functions.
 
 - [trait_impl.rs](src/trait_impl.rs)
-   
+
   > Contains the trait implementation for all functions.
- 
 
-## Function hiearchy
+## Function hierarchy
 
-### Unicode script 'Hebrew' (top level):
+Each grouping predicate is a plain OR over the predicates one level below it;
+the level-4 functions each test exactly one code point. The lists below are
+**excerpts** — level 4 alone has around 100 single-codepoint functions.
+
+### Unicode script 'Hebrew' (top level)
 
 ``` sh
   - is_script_hbr(c: char) -> bool
   - is_script_hbr_consonant(c: char) -> bool
   - is_script_hbr_point(c: char) -> bool
+  - is_script_hbr_point_reading_sign(c: char) -> bool
+  - is_script_hbr_ligature(c: char) -> bool
   - is_script_hbr_ligature_yiddish(c: char) -> bool
 ```
+### Examples
 
-### Unicode block: 'Hebrew' 
-
-2nd level:
-``` sh
-  - is_hbr_consonant(c: char) -> bool
-  - is_hbr_accent(c: char) -> bool
-  - is_hbr_mark(c: char) -> bool
-  - is_hbr_point(c: char) -> bool
-  - is_hbr_punctuation(c: char) -> bool
-  - is_hbr_yod_triangle(c: char) -> bool
-  - is_hbr_ligature_yiddish(c: char) -> bool
-```
-
-3rd level: (a collection of unicode code-points)
-``` sh
-    - is_hbr_consonant_normal(c: char) -> bool
-    - is_hbr_consonant_final(c: char) -> bool
-    - is_hbr_point_vowel(c) -> bool
-    - is_hbr_point_semi_vowel(c) -> bool
-    - is_hbr_point_reading_sign(c) -> bool
-```
-
-4th level: (unicode code-points)
-``` sh
-     - is_hbr_consonant_final_kaf(c) -> bool
-     - is_hbr_consonant_kaf(c) -> bool
-     - is_hbr_point_sheva(c) -> bool
-     - is_hbr_accent_revia(c: char) -> bool
-     - is_hbr_mark_masora_circle(c: char) -> bool
-     - is_hbr_punctuation_sof_pasuq(c: char) -> bool
-     - is_hbr_ligature_yiddish_vav_yod(c: char) -> bool
-```
-### Hebrew Presentation Forms (subset of Alphabetic Presentation Forms)
-
-2nd level:  (a collection of unicode code-points)
-``` sh
-  - is_hpf_consonant(c: char) -> bool
-  - is_hebrew_presentation_form(c: char) -> bool
-  - is_hpf_point_reading_sign(c: char) -> bool
-  - is_hpf_ligature_yiddish(c: char) -> bool
-  - is_hpf_ligature(c: char) -> bool
-```
-
-3rd level: (a collection of unicode code-points)
-``` sh
-    - is_hpf_consonant_alternatives(c: char) -> bool
-    - is_hpf_consonant_wide(c: char) -> bool
-    - is_hpf_consonant_with_vowel(c: char) -> bool
-```
-
-4th level: (unicode code-points)
-``` sh
-      - is_hpf_consonant_wide_kaf(c) -> bool
-      - is_hpf_consonant_vowel_he_mapiq(c) -> bool
-      - is_hpf_consonant_alternative_ayin(c) -> bool
-      - is_hpf_ligature_alef_lamed(c: char) -> bool
-      - is_hpf_point_judeo_spanish_varika(c: char) -> bool
-```
-# Examples
-
-| code point (level 4)           | ⊂ | block (level3)            | ⊂ | block (level2)   | ⊂ |script (level1)       |
+| code points (level 4)          | ⊂ | block (level3)            | ⊂ | block (level2)   | ⊂ |script (level1)       |
 | ------------------------------ | - | ------------------------- | - | -----------------| - | -------------------- |
 | hbr_consonant_alef             | ⊂ | hbr_consonant_normal      | ⊂ | hbr_consonant    | ⊂ | script_hbr_consonant |
 | hbr_consonant_final_mem        | ⊂ | hbr_consonant_final       | ⊂ | hbr_consonant    | ⊂ | script_hbr_consonant |
@@ -115,7 +77,7 @@ The layout of the crate is as follows:
 | hpf_point_judeo_spanish_varika | ⊂ | afp_point_reading_sign    |   |                  | ⊂ | script_hbr_point     |
 | hbr_point_meteg                | ⊂ | hbr_point_reading_sign    |   |                  | ⊂ | script_hbr_point_reading_sign |
 | hpf_point_judeo_spanish_varika | ⊂ | afp_point_reading_sign    |   |                  | ⊂ | script_hbr_point_reading_sign |
-| hbr_ligature_yiddish_vav_yod  | ⊂ | is_hbr_ligature_yiddish   |   |                  | ⊂ | script_hbr_ligature |
+| hbr_ligature_yiddish_vav_yod   | ⊂ | is_hbr_ligature_yiddish   |   |                  | ⊂ | script_hbr_ligature |
 | hpf_ligature_alef_lamed        | ⊂ | is_hpf_ligature           |   |                  | ⊂ | script_hbr_ligature |
-| hbr_ligature_yiddish_vav_yod  | ⊂ | is_hbr_ligature_yiddish   |   |                  | ⊂ | script_hbr_ligature_yiddish |
-| hpf_ligature_yiddish_yod_yod_patah |   |                      |   |                  | ⊂ | script_hbr_ligature_yiddish |
+| hbr_ligature_yiddish_vav_yod   | ⊂ | is_hbr_ligature_yiddish   |   |                  | ⊂ | script_hbr_ligature_yiddish |
+| hpf_ligature_yiddish_yod_yod_patah |   |                       |   |                  | ⊂ | script_hbr_ligature_yiddish |

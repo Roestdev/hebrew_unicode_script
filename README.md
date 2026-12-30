@@ -21,7 +21,7 @@
 
 This crate (`hebrew_unicode_script`) is a low-level library written in Rust and designed to facilitate the identification and validation of Unicode characters (Unicode code points) related to the **Hebrew** script (unicode block Hebrew and a subset of the unicode block HPF).
 
-Both a check on individual characters and membership of collections are possible. Examples of collections are vowels, Yiddish characters, punctations etc.. 
+Both a check on individual characters and membership of collections are possible. Examples of collections are vowels, Yiddish characters, punctuations etc.. 
 
 More information can be found in the file [ARCHITECTURE](ARCHITECTURE.md).
 
@@ -53,14 +53,6 @@ assert!(is_hbr_consonant_mem('מ'));
 assert!(is_hbr_consonant_normal('מ'));
 assert!(is_hbr_consonant('מ'));
 assert!(is_script_hbr_consonant('מ'));
-```
-
-```rust
-use hebrew_unicode_script::is_hbr_block;
-
-if is_hbr_block('מ') {
-	println!("The character you entered is part of the 'unicode code block Hebrew'");
-}
 ```
 
 ```rust
@@ -201,7 +193,7 @@ See the crate modules for more examples.
 
 This crate (`hebrew_unicode_script`) uses the `#![cfg_attr(not(test), no_std)]` attribute.
 
-It does not depend on any standard library, nor a system allocators.
+It does not depend on any standard library, nor a system allocator.
 
 Note: some tests however use `std`.
 
@@ -228,7 +220,7 @@ All (trait)functions return either true *or* false.
 ### Points
 
 - Hebrew **points** can be subdivided in:
-  - Vowels (code points: *U+05B4 .. U+05BB, U+05C7 and U+05C*8)
+  - Vowels (code points: *U+05B4 .. U+05BB, U+05C7 and U+05C8)
   - Semi-Vowels (code points: *U+05B0 .. U+05B3*)  
   - Reading Signs (code points: *U+05BC, U+05BD, U+05BF, U+05C1, U+05C2, U+05C9 and U+FB1E*)
 
@@ -238,7 +230,7 @@ All (trait)functions return either true *or* false.
   - Normal consonants (code points: *U+05D0 .. U+05D9, U+05DB, U+05DC, U+05DE, U+05E0 .. U+05E2, U+05E4, U+05E6 .. U+05EA*)
   - Final consonants (code points: *U+05DA, U+05DD, U+05DF, U+05E3 and U+05E5*)  
   - Wide consonants (code points: *U+FB21 .. U+FB28*)
-  - Alternative consonants (code points: *U+FB20, U+FB29*)
+  - Alternative consonants (code points: *U+FB20*)
 
 ## References<a name="references"></a>
 

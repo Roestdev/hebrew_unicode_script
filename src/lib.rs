@@ -11,17 +11,23 @@
 //! Hebrew text can reach you in two encodings that look alike but are not
 //! interchangeable:
 //!
+//! The crate deals with two Unicode constructs:
+//!
 //! - the **Hebrew block**, U+0590 .. U+05FF: the ordinary letters, points
 //!   (niqqud), cantillation accents, marks, punctuation and Yiddish
 //!   ligatures. This is what normalised, modern Hebrew text uses.
+//!   **Note!**
+//!   A few codepoints in that span are **unassigned**
+//!   (as of Unicode 18.0): U+0590, U+05CA .. U+05CF, U+05EB .. U+05EE and
+//!   U+05F5 .. U+05FF — 22 of the block's 112 slots; the remaining 90 are
+//!   assigned.
 //!
 //! - the **Hebrew Presentation Forms**, U+FB1D .. U+FB4F: a subset of the
 //!   Alphabetic Presentation Forms block (U+FB00 .. U+FB4F). These are
 //!   legacy compatibility characters produced by precomposed glyph shapes —
 //!   shin/sin with their dots, letters with dagesh or rafe, wide letter
 //!   variants, and the alef–lamed ligature.
-//!
-//!   **Note!** 
+//!   **Note!**
 //!   A few codepoints in that span are **unassigned**:
 //!   U+FB37, U+FB3D, U+FB3F, U+FB42 and U+FB45.
 //!
@@ -36,28 +42,28 @@
 //! letters when comparing, indexing or hashing text; normalise first
 //! (for example with [unicode-normalization](https://docs.rs/unicode-normalization/0.1.26/unicode_normalization/)) and then classify.
 //!
-//! The `is_script_hbr*` predicates answer "does this codepoint belong to
+//! The **is_script_hbr** predicates answer "does this codepoint belong to
 //! the Hebrew script?", so they return `true` for presentation forms too.
 //!
-//! The `is_hbr_*` predicates are narrower and covers the Hebrew block only,
-//! which is why `is_script_hbr_consonant('\u{FB20}')` is `true` while
-//! `is_hbr_consonant('\u{FB20}')` is `false`.
+//! The **is_hbr** predicates are narrower and covers the Hebrew block only,
+//! which is why *is_script_hbr_consonant('\u{FB20}')* is true while
+//! *is_hbr_consonant('\u{FB20}')* is false.
 //!
-//! The `is_hpf_*` predicates are narrower and covers the Hebrew Presentation Forms only,
-//! which is why `is_script_hbr_consonant('\u{05D0}')` is `true` while
-//! `is_hpf_consonant('\u{05D0}')` is `false`.
+//! The **is_hpf** predicates are narrower and covers the Hebrew Presentation Forms only,
+//! which is why *is_script_hbr_consonant('\u{05D0}')* is true while
+//! *is_hpf_consonant('\u{05D0}')* is false.
 //!
 //! # Three ways to ask
 //!
-//! - **Free functions** — `is_script_hbr`, `is_hbr_consonant`,
-//!   `is_hpf_ligature`, and their many single-codepoint siblings, e.g.
-//!   `is_hbr_consonant_alef`. 
-//!   Good for `char` values and for use in `const`-like contexts and combinators.
-//! 
+//! - **Free functions** — [`is_script_hbr`], [`is_hbr_consonant`],
+//!   [`is_hpf_ligature`], and their many single-codepoint siblings, e.g.
+//!   [`is_hbr_consonant_alef`].
+//!   Good for *char* values and for use in *const*-like contexts and combinators.
+//!
 //! - **The [`HebrewUnicodeScript`] trait** — the same predicates as methods
-//!   on `char`, so `c.is_hbr_consonant()` reads naturally inside loops and
+//!   on *char*, so *c.is_hbr_consonant()* reads naturally inside loops and
 //!   iterators.
-//! 
+//!
 //! - **Metadata** — [`unicode_version`], [`unicode_version_info`] and the
 //!   [`HEBREW_BLOCK`] / [`HEBREW_PRESENTATION_FORMS`] slices, for callers
 //!   that need to validate a codepoint range or report the Unicode
@@ -105,7 +111,7 @@
 //! [`is_hbr_point_dagesh_hazaq_mudgash`]), but they are not cantillation
 //! accents.
 //!
-//! The cantillation marks themselves (U+0591–U+05AF) have been stable for
+//! The cantillation marks themselves (U+0591 .. U+05AF) have been stable for
 //! decades, so the version string is a statement about this crate's
 //! testing baseline, not a minimum requirement for consumers.
 //!
@@ -113,8 +119,8 @@
 //!
 //! - `hbr` — the Hebrew block.
 //! - `hpf` — Hebrew presentation forms
-//! - `point` — niqqud and reading signs (vowel points, dagesh, rafe,
-//!   meteg, shin/sin dots); `accent` — the cantillation marks.
+//! - `point` — niqqud and reading signs
+//! - `accent` — the cantillation marks
 
 #![deny(missing_docs)]
 // the whole crate is no-std, but test is not
@@ -145,13 +151,13 @@ pub use self::hebrew_presentation_forms::hpf_consonant_wide::*;
 pub use self::hebrew_presentation_forms::hpf_consonant_with_vowel::*;
 pub use self::hebrew_presentation_forms::hpf_ligature::*;
 pub use self::hebrew_presentation_forms::hpf_point::*;
+pub use self::hebrew_presentation_forms::hpf_sign::*;
 
 // contains the trait API
 mod trait_def;
 mod trait_impl;
 // re-export
 pub use self::trait_def::HebrewUnicodeScript;
-//pub use self::trait_impl::HebrewUnicodeScript;
 
 // contains Unicode block facts and version metadata
 mod version;

@@ -79,7 +79,7 @@ pub trait HebrewUnicodeScript {
     /// assert!('ד'.is_hbr_block());
     /// ```
     fn is_hbr_block(&self) -> bool;
-    /// Checks if the given character is a Hebrew acccent.
+    /// Checks if the given character is a Hebrew accent.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
@@ -215,12 +215,13 @@ pub trait HebrewUnicodeScript {
     /// assert!('\u{FB4F}'.is_hpf_ligature());
     /// ```
     fn is_hpf_ligature(&self) -> bool;
+
     /// Checks if the given character is an apf an alternative letter.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('\u{FB20}'.is_hpf_consonant_alternatives());
+    /// assert!('\u{FB20}'.is_hpf_consonant_alternative());
     /// ```
     fn is_hpf_consonant_alternative(&self) -> bool;
     /// Checks if the given character is an apf wide letter.
@@ -1363,14 +1364,14 @@ pub trait HebrewUnicodeScript {
     /// ```
     fn is_hpf_consonant_alternative_ayin(&self) -> bool;
 
-    /// Checks if the given character is an HPF letter alternative-plus-sign.
+    /// Checks if the given character is an HPF "letter" alternative-plus-sign.
     /// # Example
     /// ```
     /// use hebrew_unicode_script::HebrewUnicodeScript;
     ///
-    /// assert!('﬩'.is_hpf_letter_alternative_plus_sign());
+    /// assert!('﬩'.is_hpf_alternative_plus_sign());
     /// ```
-    fn is_hpf_letter_alternative_plus_sign(&self) -> bool;
+    fn is_hpf_alternative_plus_sign(&self) -> bool;
 
     /// Checks if the given character is an HPF consonant wide-alef.
     /// # Example

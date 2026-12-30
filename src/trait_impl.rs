@@ -478,8 +478,8 @@ impl HebrewUnicodeScript for char {
     fn is_hpf_consonant_alternative_ayin(&self) -> bool {
         is_hpf_consonant_alternative_ayin(*self)
     }
-    fn is_hpf_letter_alternative_plus_sign(&self) -> bool {
-        is_hpf_letter_alternative_plus_sign(*self)
+    fn is_hpf_alternative_plus_sign(&self) -> bool {
+        is_hpf_alternative_plus_sign(*self)
     }
     fn is_hpf_consonant_wide_alef(&self) -> bool {
         is_hpf_consonant_wide_alef(*self)
@@ -640,7 +640,10 @@ mod test_ {
     fn test_hpf_ligature() {
         assert!(!'a'.is_hpf_ligature());
     }
-
+    #[test]
+    fn test_hpf_alternative_plus_sign() {
+        assert!(!'a'.is_hpf_alternative_plus_sign());
+    }
     #[test]
     fn test_hbr_block_consonant() {
         assert!('א'.is_hbr_consonant_alef());
@@ -791,7 +794,7 @@ mod test_ {
         assert!('כֿ'.is_hpf_consonant_vowel_kaf_rafe());
         assert!('פֿ'.is_hpf_consonant_vowel_pe_rafe());
         assert!('ﬠ'.is_hpf_consonant_alternative_ayin());
-        assert!('﬩'.is_hpf_letter_alternative_plus_sign());
+        assert!('﬩'.is_hpf_alternative_plus_sign());
 
         assert!('ﬡ'.is_hpf_consonant_wide_alef());
         assert!('ﬢ'.is_hpf_consonant_wide_dalet());

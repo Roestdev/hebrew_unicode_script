@@ -12,5 +12,6 @@ categories = ["text-processing"]
 readme = "README.md"
 rust-version = "1.56.1"
 
-
-  
+# for running: `cargo test --features doctest` together with the nightly workflow has nothing to select.
+[features]
+doctest = []

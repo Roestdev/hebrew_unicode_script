@@ -10,9 +10,10 @@
 //! |------------------------------|------------|
 //! |[`hpf_consonant_with_vowel`]  |(U+FB1D, U+FB2A .. U+FB4E combos)|
 //! |[`hpf_consonant_wide`]        |(U+FB21 .. U+FB28)|
-//! |[`hpf_consonant_alternative`] |(U+FB20, U+FB29)|
+//! |[`hpf_consonant_alternative`] |U+FB20|
 //! |[`hpf_ligature`]              |(U+FB1F, U+FB4F)|
-//! |[`hpf_point`]                 |(U+FB1E)|
+//! |[`hpf_point`]                 |U+FB1E|
+//! |[`hpf_sign`]                  |U+FB29)|
 //!
 //! Each predicate checks a single scalar value.
 //!
@@ -562,7 +563,7 @@ pub mod hpf_consonant_with_vowel {
     }
 }
 
-/// contains all consonants that are indicated as **alternative**
+/// The alternative ayin (U+FB20), a `<font>` variant of U+05E2.
 pub mod hpf_consonant_alternative {
     /// Checks if the given character is an HPF consonant: alternative ayin.
     ///
@@ -576,19 +577,6 @@ pub mod hpf_consonant_alternative {
     pub fn is_hpf_consonant_alternative_ayin(c: char) -> bool {
         // U+FB20
         matches!(c, '\u{FB20}')
-    }
-    /// Checks if the given character is an HPF letter: alternative plus sign.
-    ///
-    /// # Example
-    /// ```
-    /// use hebrew_unicode_script::is_hpf_letter_alternative_plus_sign;
-    ///
-    /// let consonant = '﬩';
-    /// assert!(is_hpf_letter_alternative_plus_sign(consonant));
-    /// ```
-    pub fn is_hpf_letter_alternative_plus_sign(c: char) -> bool {
-        // U+FB29
-        matches!(c, '\u{FB29}')
     }
 }
 
@@ -639,13 +627,40 @@ pub mod hpf_point {
     }
 }
 
+/// The alternative plus sign (U+FB29).
+///
+/// The only non-letter in the Hebrew presentation forms: general category
+/// `Sm` (Math Symbol), bidi class `ES`, compatibility decomposition
+/// `<font> 002B`. Unicode's name, HEBREW LETTER ALTERNATIVE PLUS SIGN,
+/// is a naming artifact of Unicode 1.1 and is reflected nowhere in this
+/// API on purpose.
+pub mod hpf_sign {
+    /// Checks if the given character is the alternative plus sign, U+FB29.
+    ///
+    /// (Doc note about the misleading Unicode name lives on the module.)
+    ///
+    /// # Example
+    /// ```
+    /// use hebrew_unicode_script::is_hpf_alternative_plus_sign;
+    ///
+    /// let sign = '﬩';
+    /// assert!(is_hpf_alternative_plus_sign(sign));
+    /// ```
+    pub fn is_hpf_alternative_plus_sign(c: char) -> bool {
+        // U+FB29
+        matches!(c, '\u{FB29}')
+    }
+}
+
 #[cfg(test)]
 mod tests {
+
     use super::hpf_consonant_alternative::*;
     use super::hpf_consonant_wide::*;
     use super::hpf_consonant_with_vowel::*;
     use super::hpf_ligature::*;
     use super::hpf_point::*;
+    use super::hpf_sign::*;
 
     /// Every predicate defined in this file, paired with the single codepoint
     /// its doc example asserts and a short Unicode name. Kept in codepoint
@@ -685,7 +700,7 @@ mod tests {
         ('\u{FB28}', is_hpf_consonant_wide_tav, "U+FB28 wide tav"),
         (
             '\u{FB29}',
-            is_hpf_letter_alternative_plus_sign,
+            is_hpf_alternative_plus_sign,
             "U+FB29 alternative plus sign",
         ),
         (
@@ -862,7 +877,7 @@ mod tests {
     #[test]
     fn accepts_its_own_codepoint() {
         for &(c, f, name) in ALL {
-            assert!(f(c), "{name} must accept U+{:04X}", c as u32);
+            assert!(f(c), "{} must accept U+{:04X}", name, c as u32);
         }
     }
 
@@ -876,7 +891,7 @@ mod tests {
                 if ch == c {
                     continue;
                 }
-                assert!(!f(ch), "{name} must reject U+{cp:04X}");
+                assert!(!f(ch), "{} must reject U+{:04X}", name, cp);
             }
         }
     }
@@ -888,7 +903,7 @@ mod tests {
         let outsiders = ['\u{FB00}', '\u{05D0}', 'a', '\u{FB50}', '\u{10FFFF}'];
         for &(_, f, name) in ALL {
             for ch in outsiders {
-                assert!(!f(ch), "{name} must reject U+{:04X}", ch as u32);
+                assert!(!f(ch), "{} must reject U+{:04X}", name, ch as u32);
             }
         }
     }
@@ -898,14 +913,14 @@ mod tests {
         for cp in UNASSIGNED {
             let ch = char::from_u32(cp).expect("valid scalar value");
             for &(_, f, name) in ALL {
-                assert!(!f(ch), "{name} must reject unassigned U+{cp:04X}");
+                assert!(!f(ch), "{} must reject unassigned U+{:04X}", name, cp);
             }
         }
     }
 
     // / Guards against a predicate being added to the modules but forgotten in
     // / `ALL`, and against a wrong codepoint in `ALL`: every assigned codepoint
-    // / of U+FB1D–U+FB4F must be accepted by at least one predicate, and the
+    // / of U+FB1D .. U+FB4F must be accepted by at least one predicate, and the
     // / table must have one entry per assigned codepoint.
     #[test]
     fn table_covers_the_whole_block() {
